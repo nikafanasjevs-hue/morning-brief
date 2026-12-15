@@ -1,25 +1,25 @@
 {
- "generatedAt": "2026-12-15T17:21:22.760Z",
+ "generatedAt": "2026-12-15T17:21:50.007Z",
  "date": "2026-12-15",
  "aiSummaries": false,
  "aiProvider": null,
- "ntfyTopic": null,
+ "ntfyTopic": "morning-brief-10ea69980b6f",
  "market": {
   "eth": {
-   "usd": 1384.75,
-   "eur": 1286.2,
-   "change24h": -4.1342486650654315,
-   "change7d": -3.0680725115969993
+   "usd": 1385.16,
+   "eur": 1286.52,
+   "change24h": -4.098298679466147,
+   "change7d": -3.0393726811075585
   },
   "brent": {
    "name": "Brent",
-   "usd": 81.6,
-   "change24h": -3.750883256763423
+   "usd": 81.58,
+   "change24h": -3.7744737265534267
   },
   "wti": {
    "name": "WTI",
-   "usd": 75.77,
-   "change24h": -2.257477707492825
+   "usd": 75.81,
+   "change24h": -2.2058781180550406
   }
  },
  "sections": [
@@ -209,22 +209,6 @@
    "stories": [
     {
      "rank": 1,
-     "title": "Rail Baltica project signs 353 million euro grant agreement",
-     "fullTitle": "Rail Baltica project signs 353 million euro grant agreement",
-     "summary": null,
-     "lang": "en",
-     "points": [],
-     "why": null,
-     "source": "Latvian Public Media",
-     "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxORjRwcm9HVXVaWklmanJhMXJta1JzTVVHTnA5VkFWVEw1Q3o4YjhJOGxkWmJUX2Z3S0owREgxSml3S2xpUXlWTU5uT0xXNFp4VW9pQ19DREpic0w4NHR1YzZnYWlNNWNTdENWcTZlVDZYdGIzWjRFZk54R01xRG4xQzhRWVA4WjhQNUU0b1pXel9VYkh5eHBKWkRpZDdiR1c5dHB1cVplVUNmSENTRDUzX3pB?oc=5",
-     "date": "2026-12-14T02:31:23.000Z",
-     "image": null,
-     "readable": false,
-     "trusted": true,
-     "coverage": 1
-    },
-    {
-     "rank": 2,
      "title": "Igaunijā \"Rail Baltica\" projektā noslēgts 40 miljonu eiro balasta piegādes līgums",
      "fullTitle": "Igaunijā \"Rail Baltica\" projektā noslēgts 40 miljonu eiro balasta piegādes līgums",
      "summary": null,
@@ -240,7 +224,7 @@
      "coverage": 1
     },
     {
-     "rank": 3,
+     "rank": 2,
      "title": "Five Latvian companies investigated in fuel fraud case",
      "fullTitle": "Five Latvian companies investigated in fuel fraud case",
      "summary": "In early December, a large-scale raid took place in four countries, including Latvia, as part of an investigation by the European Public…",
@@ -256,23 +240,23 @@
      "coverage": 1
     },
     {
-     "rank": 4,
-     "title": "Rail Baltica: the cost of hesitation",
-     "fullTitle": "Rail Baltica: the cost of hesitation",
+     "rank": 3,
+     "title": "Court upholds prison sentence in EUR 2 million bribery case",
+     "fullTitle": "Court upholds prison sentence in EUR 2 million bribery case",
      "summary": null,
      "lang": "en",
      "points": [],
      "why": null,
      "source": "Latvian Public Media",
-     "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxPeVVQQUpGMzNmTnJveUtIUU1ib0tjbUpoM3d5dHZxdGV0NS1qVnBsdWIwSzRMZ2haeV9wUEhhdWxQeEtRSHkwMmtQWHdyMkdTVDhER2JOY08tNjlORFJ2NHlQamFDMWlldmpUZG91TTFkVUxXd2ozcWw2ODA3WklOUnBFUkxwS3ZUVHc4djNRVjFKM3RzTjdJRXhDMW9ISThQRk1BMQ?oc=5",
-     "date": "2026-12-14T04:47:07.000Z",
+     "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxOdW5RVkxqV0FNejlEZ3BrWk96eHFVRkdYMmVtSHlHNHpDWDdvVUhabWhUMUwyR0wwci12U3JfX0dIVHI5Wnl6eElwRkd0eEx4dDMtV0YxRUlRWERNalhFSkpJaUpCRV9scWdDVklXZ1N4TGtscnFyVHZTbkZNclJWQWpYSk0xSzFxTzNmSThaUjVkeGFaNmw5WjJ5cENETzdQY1k3RHBPTWd6cXI2a29ObE1fZHVQN2VzRkhEbA?oc=5",
+     "date": "2026-12-13T01:57:03.000Z",
      "image": null,
      "readable": false,
      "trusted": true,
      "coverage": 1
     },
     {
-     "rank": 5,
+     "rank": 4,
      "title": "MK atbalsta “Rail Baltica” finansēšanas līguma grozījumus",
      "fullTitle": "MK atbalsta “Rail Baltica” finansēšanas līguma grozījumus: pamattrases būvniecība turpināsies, nezaudējot neapgūto finansējumu",
      "summary": null,
@@ -288,7 +272,7 @@
      "coverage": 1
     },
     {
-     "rank": 6,
+     "rank": 5,
      "title": "Gaidīt naudu no Briseles nav Rail Baltica finansēšanas stratēģija",
      "fullTitle": "Gaidīt naudu no Briseles nav Rail Baltica finansēšanas stratēģija",
      "summary": null,
@@ -304,7 +288,7 @@
      "coverage": 1
     },
     {
-     "rank": 7,
+     "rank": 6,
      "title": "100 000 eiro par labvēlīgu spriedumu? KNAB izmeklē bijušās ierēdnes Martinsones lomu iespējamās korupcijas lietā",
      "fullTitle": "100 000 eiro par labvēlīgu spriedumu? KNAB izmeklē bijušās ierēdnes Martinsones lomu iespējamās korupcijas lietā",
      "summary": null,
@@ -320,7 +304,7 @@
      "coverage": 1
     },
     {
-     "rank": 8,
+     "rank": 7,
      "title": "Par 50 miljonu eiro izkrāpšanas mēģinājumu trim personām piespriež 195 000 eiro naudas sodu",
      "fullTitle": "Par 50 miljonu eiro izkrāpšanas mēģinājumu trim personām piespriež 195 000 eiro naudas sodu",
      "summary": null,
@@ -330,6 +314,22 @@
      "source": "DELFI",
      "url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxNMEJzZHJab2ZlQlctT1YxUGJwSGdlUm1Vd2ZVUkxFMERqNXhweWFUMkljeVNmM0pHZUNOei1FS2JIbmZmOE1UN2Z3LTM1Qm94c0lPRVN1N1RJQnA1NGpKQjdxWGZRRS1wSkpHYzlobnpwWGtUbkswamZncGxsT0N6N0NfUlVac0t4YVFaaTJFRWJQM1ZqenFpUmdCNlVVenFpNl9JYlhkX09QaUZwVGVOM3FVMThjdE9XTmQ0UUk1QWY4RDZHSWNVLTRDU0JxNERU?oc=5",
      "date": "2026-12-14T01:31:21.000Z",
+     "image": null,
+     "readable": false,
+     "trusted": true,
+     "coverage": 1
+    },
+    {
+     "rank": 8,
+     "title": "Stick, twist or fold? Latvia seeks Rail Baltica savings",
+     "fullTitle": "Stick, twist or fold? Latvia seeks Rail Baltica savings",
+     "summary": null,
+     "lang": "en",
+     "points": [],
+     "why": null,
+     "source": "Latvian Public Media",
+     "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxQSmxvSzRzTXNnZWwwd0VldjBmTHlETDZjd2lSWFBlTE9yU3pfaklGZFJCRHlVeDJ1SFlDZ3FkTzdCWTdBeldpaXh3QkszUDJqU0U2dlV0cWdGZHFQbGJWSWF5S0ZXUGVENFl6MFZyYk5mWlJmV2hGYzlVYkpYaXlCc1VZZ2xnYlp5b0NvSXlBNUQyYUFITVpGZXQ1RkFPSEZPTFJWWmMtODRBMW9pUUZCZV9odElNYjNCa2c?oc=5",
+     "date": "2026-12-13T04:45:28.000Z",
      "image": null,
      "readable": false,
      "trusted": true,
@@ -388,15 +388,15 @@
      "rank": 1,
      "title": "Ethereum staking queues tilt more than 4 to 1 toward exits after market selloff",
      "fullTitle": "Ethereum staking queues tilt more than 4 to 1 toward exits after market selloff",
-     "summary": "Ethereum validators face a 26-day wait to exit staking as the gap between pending exits and deposits widens to 1.1 million ETH.",
+     "summary": "Ethereum's staking exit queue stood at 1.45 million ETH on Tuesday, more than four times the amount waiting to enter staking.",
      "lang": "en",
      "points": [],
      "why": null,
      "source": "The Block",
      "url": "https://www.theblock.co/news/defi/2026-12-15-ethereum-staking-queues-tilt-more-than-4-to-1-toward-exits-after-market-selloff-455432",
      "date": "2026-12-15T12:03:00.000Z",
-     "image": "https://www.tbstat.com/cdn-cgi/image/width=1600,height=900,fit=cover,format=jpeg,quality=80/wp/uploads/2026/12/GettyImages-1238606977-scaled.jpg",
-     "readable": true,
+     "image": null,
+     "readable": false,
      "trusted": true,
      "coverage": 1
     },
@@ -420,15 +420,15 @@
      "rank": 3,
      "title": "Chainlink brings real-time NYSE stock and ETF data to 70+ blockchains",
      "fullTitle": "Chainlink brings real-time NYSE stock and ETF data to 70+ blockchains",
-     "summary": "Chainlink has made real-time NYSE quotes and trading data available across more than 70 blockchains through its DataLink service, covering U.S.",
+     "summary": "Chainlink's DataLink now delivers real-time NYSE quotes and trade data to 70+ blockchains to help price tokenized stocks and ETFs and value…",
      "lang": "en",
      "points": [],
      "why": null,
      "source": "The Block",
      "url": "https://www.theblock.co/news/markets/2026-12-15-chainlink-nyse-market-data-datalink-70-blockchains-455390",
      "date": "2026-12-15T13:31:00.000Z",
-     "image": "https://www.tbstat.com/cdn-cgi/image/width=1600,height=900,fit=cover,format=jpeg,quality=80/wp/uploads/2026/12/nyse-scaled-e1797310558223.jpg",
-     "readable": true,
+     "image": null,
+     "readable": false,
      "trusted": true,
      "coverage": 1
     },
@@ -530,15 +530,15 @@
     },
     {
      "rank": 10,
-     "title": "Current price of Ethereum for December 15, 2026",
-     "fullTitle": "Current price of Ethereum for December 15, 2026",
+     "title": "Block Exec on 'Challenges' Crypto Regulation Faces in the U.S.",
+     "fullTitle": "Block Exec on 'Challenges' Crypto Regulation Faces in the U.S.",
      "summary": null,
      "lang": "en",
      "points": [],
      "why": null,
-     "source": "Fortune",
-     "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTFB4TG5SbERFVVd0OVUzS3FvX3EzRUpUWDJHRkVrcjdFcjlWRTBPQVVEMzJMYUY3YVBqYm1fakoxdEpZZjRtVGN4MlktRE1la1VfY2s2Ukc4eEhEa3JKN2hWQjVZdlItR2ph?oc=5",
-     "date": "2026-12-15T14:33:10.000Z",
+     "source": "CoinDesk",
+     "url": "https://news.google.com/rss/articles/CBMi3gJBVV95cUxQZl9DLWo4bGk1T0w1dkdDemJwWEZNMHNadWo1SUl2Tl9KS2Z2V1VGWWthaEVkNElSNXBQMDlfWDNsR2EzeWZUM0x5OXVzckdRNXRqSXJYRGpFajNYNndRNE5YX0JmbHlaTjVVSTNDcXBoaGs3RWN5dlZJMDE5S0FlWTZSMDBKcWpxLUFxV1VuZHNMSTlvdXh3QldNa3JZMkFBaGJFTWR3Y0xONlNSNVF6SU9udFg1Zm02QmJoZWdqRVljVnhSRGdodFk4bjg5ZVRLSDRmbzVQbGZwdHNES1N1WVpSU0VfWWxxVFBMWHBNaUd0Sks4MEZxWXlZTEJTUVF6a2FrYU1PWERRODJJUm9JRVRHcFptbVpIb1MtZ2ttVG5vSmQxQW5tVDhEcm1BVnY3aVpHT1YweV9jRFdzNzZnSHl2bHNFd3lKT0c2ZFpuamlvZ09acFI0NHdXdWVfZw?oc=5",
+     "date": "2026-12-15T00:55:00.000Z",
      "image": null,
      "readable": false,
      "trusted": true,
