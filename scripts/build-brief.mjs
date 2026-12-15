@@ -215,32 +215,39 @@ async function askClaude(client, prompt) {
   return JSON.parse(res.content.filter((b) => b.type === "text").map((b) => b.text).join(""));
 }
 
+const GH_MODELS_URL = process.env.GITHUB_MODELS_URL || "https://models.github.ai/inference/chat/completions";
+
 // Free option: GitHub Models, using the workflow's own GITHUB_TOKEN (needs `models: read`)
 async function askGitHubModels(prompt) {
   const call = async (responseFormat) => {
-    const res = await fetch("https://models.github.ai/inference/chat/completions", {
-      method: "POST",
-      headers: {
-        Accept: "application/vnd.github+json",
-        Authorization: `Bearer ${process.env.GITHUB_TOKEN}`,
-        "X-GitHub-Api-Version": "2022-11-28",
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify({
-        model: process.env.GITHUB_MODEL || "openai/gpt-4.1-mini",
-        messages: [
-          { role: "system", content: "Reply with one JSON object only, matching the requested fields." },
-          { role: "user", content: prompt + `\n\nReply as JSON: {"tldr": string, "stories": [{"i": number, "title": string, "summary": string, "points": [string], "why": string}]}` },
-        ],
-        response_format: responseFormat,
-        max_tokens: 3000,
-      }),
-      signal: AbortSignal.timeout(90000),
+    const payload = JSON.stringify({
+      model: process.env.GITHUB_MODEL || "openai/gpt-4.1-mini",
+      messages: [
+        { role: "system", content: "Reply with one JSON object only, matching the requested fields." },
+        { role: "user", content: prompt + `\n\nReply as JSON: {"tldr": string, "stories": [{"i": number, "title": string, "summary": string, "points": [string], "why": string}]}` },
+      ],
+      response_format: responseFormat,
+      max_tokens: 3000,
     });
+    const headers = {
+      Accept: "application/vnd.github+json",
+      Authorization: `Bearer ${process.env.GITHUB_TOKEN}`,
+      "X-GitHub-Api-Version": "2022-11-28",
+      "Content-Type": "application/json",
+    };
+    let res, url = GH_MODELS_URL;
+    for (let hop = 0; hop < 4; hop++) {
+      // follow redirects by hand, so the request keeps its POST body
+      res = await fetch(url, { method: "POST", headers, body: payload, redirect: "manual", signal: AbortSignal.timeout(90000) });
+      if (res.status < 300 || res.status >= 400) break;
+      const next = new URL(res.headers.get("location"), url).toString();
+      console.warn(`  ! GitHub Models redirect ${res.status} → ${next}`);
+      url = next;
+    }
     const body = await res.text();
-    if (!res.ok) throw new Error(`HTTP ${res.status}: ${body.slice(0, 200)}`);
+    if (!res.ok) throw new Error(`HTTP ${res.status} from ${url}: ${body.slice(0, 200)}`);
     let j;
-    try { j = JSON.parse(body); } catch { throw new Error(`not JSON (${res.headers.get("content-type")}): ${body.slice(0, 120)}`); }
+    try { j = JSON.parse(body); } catch { throw new Error(`not JSON (HTTP ${res.status}, ${res.headers.get("content-type")}, from ${url}): ${body.slice(0, 120)}`); }
     const content = j.choices?.[0]?.message?.content ?? "";
     return JSON.parse(content.replace(/^```(?:json)?\s*|\s*```$/g, ""));
   };
