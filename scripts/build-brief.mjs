@@ -170,10 +170,10 @@ const SCHEMA = {
 };
 
 async function aiRank(ai, section, cands, extra) {
-  const textWords = ai.small ? 70 : 450; // the free model accepts much less text per request
+  const textWords = 450;
   const list = cands.map((c, i) =>
     `[${i}] ${c.title}\n    source: ${c.source}${c.trusted ? "" : " (unverified)"} · ${c.date?.slice(0, 16).replace("T", " ") ?? "?"} · in ${c.coverage} outlet(s)` +
-    (c.text ? `\n    article: ${words(c.text, textWords)}` : c.blurb || c.desc ? `\n    teaser: ${words(c.blurb || c.desc, ai.small ? 40 : 60)}` : "")).join("\n");
+    (c.text ? `\n    article: ${words(c.text, textWords)}` : c.blurb || c.desc ? `\n    teaser: ${words(c.blurb || c.desc, 60)}` : "")).join("\n");
 
   const prompt = `You edit a morning news app. The reader has 10 minutes and wants it SHORT and SIMPLE.
 Section: "${section.title}". What matters: ${section.focus}
@@ -194,7 +194,7 @@ Use ONLY facts in the list. Never invent numbers, names or events. "i" = the sto
 Stories:
 ${list}`;
 
-  const out = ai.provider === "claude" ? await askClaude(ai.client, prompt) : await askGitHubModels(prompt);
+  const out = await askClaude(ai.client, prompt);
   const used = new Set();
   const stories = out.stories.filter((s) => cands[s.i] && !used.has(s.i) && used.add(s.i)).slice(0, TOP_N)
     .map((s) => ({ ...story(cands[s.i]), title: s.title, summary: s.summary, points: s.points.slice(0, 3), why: s.why }));
@@ -213,50 +213,6 @@ async function askClaude(client, prompt) {
   });
   if (res.stop_reason === "refusal") throw new Error("model declined");
   return JSON.parse(res.content.filter((b) => b.type === "text").map((b) => b.text).join(""));
-}
-
-const GH_MODELS_URL = process.env.GITHUB_MODELS_URL || "https://models.github.ai/inference/chat/completions";
-
-// Free option: GitHub Models, using the workflow's own GITHUB_TOKEN (needs `models: read`)
-async function askGitHubModels(prompt) {
-  const call = async (responseFormat) => {
-    const payload = JSON.stringify({
-      model: process.env.GITHUB_MODEL || "openai/gpt-4.1-mini",
-      messages: [
-        { role: "system", content: "Reply with one JSON object only, matching the requested fields." },
-        { role: "user", content: prompt + `\n\nReply as JSON: {"tldr": string, "stories": [{"i": number, "title": string, "summary": string, "points": [string], "why": string}]}` },
-      ],
-      response_format: responseFormat,
-      max_tokens: 3000,
-    });
-    const headers = {
-      Accept: "application/vnd.github+json",
-      Authorization: `Bearer ${process.env.GITHUB_TOKEN}`,
-      "X-GitHub-Api-Version": "2022-11-28",
-      "Content-Type": "application/json",
-    };
-    let res, url = GH_MODELS_URL;
-    for (let hop = 0; hop < 4; hop++) {
-      // follow redirects by hand, so the request keeps its POST body
-      res = await fetch(url, { method: "POST", headers, body: payload, redirect: "manual", signal: AbortSignal.timeout(90000) });
-      if (res.status < 300 || res.status >= 400) break;
-      const next = new URL(res.headers.get("location"), url).toString();
-      console.warn(`  ! GitHub Models redirect ${res.status} → ${next}`);
-      url = next;
-    }
-    const body = await res.text();
-    if (!res.ok) throw new Error(`HTTP ${res.status} from ${url}: ${body.slice(0, 200)}`);
-    let j;
-    try { j = JSON.parse(body); } catch { throw new Error(`not JSON (HTTP ${res.status}, ${res.headers.get("content-type")}, from ${url}): ${body.slice(0, 120)}`); }
-    const content = j.choices?.[0]?.message?.content ?? "";
-    return JSON.parse(content.replace(/^```(?:json)?\s*|\s*```$/g, ""));
-  };
-  try {
-    return await call({ type: "json_schema", json_schema: { name: "brief", strict: true, schema: SCHEMA } });
-  } catch (e) {
-    console.warn(`  ! GitHub Models (schema) failed: ${e.message} – retrying with plain JSON`);
-    return await call({ type: "json_object" });
-  }
 }
 
 function story(c) {
@@ -283,9 +239,6 @@ async function main() {
     const { default: Anthropic } = await import("@anthropic-ai/sdk");
     ai = { provider: "claude", client: new Anthropic(), small: false };
     console.log("AI: Claude");
-  } else if (process.env.GITHUB_TOKEN && process.env.USE_GITHUB_MODELS) {
-    ai = { provider: "github", small: true };
-    console.log("AI: GitHub Models (free)");
   } else console.log("No AI: ranking by rules, no summaries.");
 
   const sections = [];
@@ -293,7 +246,7 @@ async function main() {
     let items = raw[s.id].map((it) => ({ ...it, score: score(it, s) })).sort((a, b) => b.score - a.score);
     if (!ai && s.relevant) items = items.filter((it) => s.relevant.test(`${it.title} ${it.desc}`));
 
-    const cands = items.slice(0, !ai ? TOP_N : ai.small ? 22 : 35);
+    const cands = items.slice(0, ai ? 35 : TOP_N);
     await pool(cands.filter((c) => c.direct).slice(0, ai ? 15 : TOP_N), 4, enrich);
 
     let extra = "";
