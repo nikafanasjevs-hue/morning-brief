@@ -92,7 +92,7 @@ export const SECTIONS = [
       { type: "rss", url: "https://eng.lsm.lv/rss/", maxAgeDays: 3 },
       { type: "rss", url: "https://www.lsm.lv/rss/", maxAgeDays: 2 },
       { type: "rss", url: "https://rebaltica.lv/feed/", maxAgeDays: 14 },
-      { type: "rss", url: "https://www.baltictimes.com/rss/", maxAgeDays: 3, mustMatch: /latvia|riga|baltic/i },
+      { type: "rss", url: "https://www.baltictimes.com/rss/", maxAgeDays: 3, mustMatch: /latvia|latvian|riga|rail baltica/i },
     ],
   },
   {

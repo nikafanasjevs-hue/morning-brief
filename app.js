@@ -43,7 +43,7 @@ function renderSection() {
         <span class="story-body">
           <span class="story-title">${esc(s.title)}</span>
           ${s.summary ? `<span class="story-sum">${esc(s.summary)}</span>` : ""}
-          <span class="story-meta">${esc(s.source)} · ${ago(s.date)}</span>
+          <span class="story-meta">${esc(s.source)} · ${ago(s.date)}${s.lang === "lv" ? " · in Latvian" : ""}</span>
         </span>
       </a></li>`).join("")}</ol>`;
   } else {
@@ -72,7 +72,7 @@ function openReader(secId, rank) {
   const host = (() => { try { return new URL(s.url).hostname.replace(/^www\./, ""); } catch { return ""; } })();
   $("#reader-body").innerHTML = `
     <div class="r-kicker">${sec.emoji} ${esc(sec.short || sec.title)} · <b>#${s.rank}</b> of ${sec.stories.length}</div>
-    <h2 class="r-title">${esc(s.title)}</h2>
+    <h2 class="r-title">${esc(s.fullTitle || s.title)}</h2>
     <div class="story-meta">${esc(s.source)} · ${ago(s.date)}${s.coverage > 1 ? ` · covered by ${s.coverage} outlets` : ""}</div>
     ${s.image ? `<img class="r-img" src="${esc(safeUrl(s.image))}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">` : ""}
     ${s.summary ? `<p class="r-sum">${esc(s.summary)}</p>` : ""}

@@ -27,6 +27,38 @@ const normTitle = (t) => t.toLowerCase().replace(/[^a-z0-9āčēģīķļņšūž
 const words = (s, n) => { const w = String(s).split(/\s+/); return w.length > n ? w.slice(0, n).join(" ") + "…" : s; };
 const cleanTitle = (t) => t.replace(/\s*\/\s*Article$/i, "").replace(/\s*\|\s*[^|]{2,30}$/, "").trim();
 
+// Shorter headline for the list: drop labels like "COMMENTARY:" / "Video." and long tails
+const LABEL = /^(commentary|analysis|opinion|explainer|exclusive|update \d*|breaking|video|photo|foto|watch|live|podcast|demand|supply|overview|inventories|opec-plus|markets?|interview|intervija|viedoklis)\s*[:.|–-]\s*/i;
+function shortTitle(t) {
+  let s = t.replace(LABEL, "").replace(LABEL, "").replace(/^["“](.*)["”]$/, "$1").trim();
+  const n = s.split(/\s+/).length;
+  if (n > 12) {
+    // "Main point – extra detail" or "Main point: extra detail" → keep the main point
+    const parts = s.split(/\s[–—-]\s|:\s|;\s/);
+    if (parts[0].split(/\s+/).length >= 6) s = parts[0];
+  }
+  return s.charAt(0).toUpperCase() + s.slice(1);
+}
+// First sentence of a teaser, max ~22 words
+function firstSentence(t) {
+  if (!t) return null;
+  const clean = t.replace(/^(today|šodien|vakar|yesterday),?\s*\d{1,2}[:.]\d{2}\s*/i, "").replace(/^authors?:.*?\)\s*/i, "").trim();
+  const m = clean.match(/^(.{20,}?[.!?])(\s|$)/);
+  return words(m ? m[1] : clean, 22);
+}
+const tokens = (t) => new Set(t.toLowerCase().replace(/[^a-z0-9āčēģīķļņšūž ]/gi, " ").split(/\s+/).filter((w) => w.length > 3));
+function similar(a, b) {
+  const A = tokens(a), B = tokens(b);
+  if (!A.size || !B.size) return false;
+  let both = 0;
+  for (const w of A) if (B.has(w)) both++;
+  return both / Math.min(A.size, B.size) >= 0.6 && both >= 3;
+}
+const isLatvian = (t) => /[āčēģīķļņšūž]/i.test(t) || /\b(un|ar|par|kas|uz|no|tiek|ir)\b/.test(t);
+// Pieces that are rarely "news": opinion, price tickers, podcasts, listicles
+const LOW_VALUE = /commentary|opinion|column|podcast|\bvideo\b|breakingviews|economist's chair|what to know|live updates|price today|current price of|price prediction|prediction:|how to |\d+ things|quiz|horoscope|viedoklis|komentārs/i;
+const BIG = /billion|miljard|\bmillion|miljon|record|biggest|largest|lielāk|historic|first time|ban\b|aizliedz|sanction|arrest|aizturē|charged|apsūdz|collapse|bankrupt|maksātnespēj|crash|surge|plunge|soar|slump|war\b|attack|strike/i;
+
 async function fetchText(url, ms = 20000) {
   const res = await fetch(url, { headers: { "User-Agent": UA, "Accept-Language": "en,lv;q=0.8" }, signal: AbortSignal.timeout(ms), redirect: "follow" });
   if (!res.ok) throw new Error(`HTTP ${res.status}`);
@@ -59,6 +91,8 @@ async function readFeed(feed, sectionMaxAge) {
       source = strip(text(doc?.rss?.channel?.title)).replace(/\s*[-–|:].*$/, "") || domain;
     }
     title = cleanTitle(title);
+    if (source && title.endsWith(` - ${source}`)) title = title.slice(0, -(source.length + 3));
+    title = title.replace(/\s+-\s+The Baltic Times$/i, "");
     const desc = feed.type === "gnews" ? "" : strip(text(it.description) || text(it.summary));
     if (!title || !link) continue;
     if (!Number.isNaN(date) && now - date > maxAge) continue;
@@ -78,19 +112,19 @@ async function readFeed(feed, sectionMaxAge) {
 
 async function collect(section) {
   const results = await Promise.allSettled(section.feeds.map((f) => readFeed(f, section.maxAgeDays)));
-  const byKey = new Map();
+  const items = [];
   results.forEach((r, i) => {
     if (r.status === "rejected") return console.warn(`  ! ${section.id} feed ${i}: ${r.reason?.message}`);
     for (const it of r.value) {
-      const key = normTitle(it.title);
-      const seen = byKey.get(key);
+      const seen = items.find((x) => normTitle(x.title) === normTitle(it.title) || similar(x.title, it.title));
       if (seen) {
-        seen.coverage++;                                   // same story in several places = more important
-        if (it.direct && !seen.direct) Object.assign(seen, { link: it.link, direct: true, desc: it.desc || seen.desc });
-      } else byKey.set(key, it);
+        if (seen.domain !== it.domain) seen.coverage++;    // same story on several sites = more important
+        // prefer a version we can read in the app, then an English one
+        if ((it.direct && !seen.direct) || (it.direct === seen.direct && isLatvian(seen.title) && !isLatvian(it.title)))
+          Object.assign(seen, { title: it.title, link: it.link, direct: it.direct, source: it.source, domain: it.domain, desc: it.desc || seen.desc });
+      } else items.push(it);
     }
   });
-  const items = [...byKey.values()];
   console.log(`  ${section.id}: ${items.length} items`);
   return items;
 }
@@ -99,12 +133,28 @@ async function collect(section) {
 function score(it, section) {
   const t = `${it.title} ${it.desc}`;
   const age = it.date ? (now - Date.parse(it.date)) / HOUR : 48;
-  return it.coverage * 3
+  return Math.min(it.coverage, 5) * 3
     + (section.important?.test(t) ? 3 : 0)
+    + (BIG.test(t) ? 2 : 0)
     + (endsWithDomain(it.domain, TOP_TIER) ? 2 : 0)
     + (it.trusted ? 1 : 0)
-    + (age < 12 ? 2 : age < 24 ? 1 : 0)
-    + (it.direct ? 0.5 : 0);
+    + (age < 12 ? 2 : age < 24 ? 1 : age > 48 ? -2 : 0)
+    + (it.direct ? 0.5 : 0)
+    - (LOW_VALUE.test(it.title) ? 6 : 0)
+    - (isLatvian(it.title) ? 1 : 0);          // an English version of the same story wins
+}
+
+// Top N, but at most `perSource` stories from one news site (more variety)
+function pickTop(items, n, perSource = 3) {
+  const out = [], count = {};
+  for (const it of items) {
+    const k = it.domain || it.source;
+    if ((count[k] ?? 0) >= perSource) continue;
+    count[k] = (count[k] ?? 0) + 1;
+    out.push(it);
+    if (out.length >= n) break;
+  }
+  return out;
 }
 
 // ---------- article text for the in-app reader ----------
@@ -216,16 +266,19 @@ async function askClaude(client, prompt) {
 }
 
 function story(c) {
+  const lead = c.blurb || c.desc || (c.text ? words(c.text, 40) : "");
   return {
-    title: c.title,
-    summary: c.blurb || c.desc ? words(c.blurb || c.desc, 25) : null,
+    title: shortTitle(c.title),
+    fullTitle: c.title,
+    summary: firstSentence(lead),
+    lang: isLatvian(c.title) ? "lv" : "en",
     points: [], why: null,
     source: c.source, url: c.link, date: c.date, image: c.image ?? null,
     readable: !!(c.text || c.blurb), trusted: c.trusted, coverage: c.coverage,
   };
 }
 
-const watchItem = (c) => ({ title: c.title, source: c.source, url: c.link, date: c.date, trusted: c.trusted });
+const watchItem = (c) => ({ title: shortTitle(c.title), source: c.source, url: c.link, date: c.date, trusted: c.trusted });
 
 // ---------- main ----------
 async function main() {
@@ -246,7 +299,7 @@ async function main() {
     let items = raw[s.id].map((it) => ({ ...it, score: score(it, s) })).sort((a, b) => b.score - a.score);
     if (!ai && s.relevant) items = items.filter((it) => s.relevant.test(`${it.title} ${it.desc}`));
 
-    const cands = items.slice(0, ai ? 35 : TOP_N);
+    const cands = ai ? items.slice(0, 35) : pickTop(items, TOP_N);
     await pool(cands.filter((c) => c.direct).slice(0, ai ? 15 : TOP_N), 4, enrich);
 
     let extra = "";
