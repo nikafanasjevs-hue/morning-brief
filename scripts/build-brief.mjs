@@ -1,60 +1,76 @@
-// Daily job: fetch news from trusted sources, summarise it, write data/news.json.
-// Run: node scripts/build-brief.mjs   (ANTHROPIC_API_KEY optional – enables plain-English summaries)
+// Daily job: fetch news from trusted sources, rank the top 10 per section, write data/news.json.
+// Run: node scripts/build-brief.mjs   (ANTHROPIC_API_KEY optional – enables short plain-English summaries)
 import { XMLParser } from "fast-xml-parser";
+import { Readability } from "@mozilla/readability";
+import { parseHTML } from "linkedom";
 import fs from "node:fs/promises";
 import path from "node:path";
-import { SECTIONS, TRUSTED_DOMAINS } from "./sources.mjs";
+import { SECTIONS, TRUSTED_DOMAINS, TOP_TIER } from "./sources.mjs";
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..");
 const DATA = path.join(ROOT, "data");
-const UA = "Mozilla/5.0 (compatible; MorningBriefBot/1.0)";
+const UA = "Mozilla/5.0 (compatible; NA-MorningBrief/1.0)";
 const parser = new XMLParser({ ignoreAttributes: false, attributeNamePrefix: "@" });
-
 const now = Date.now();
-const DAY = 86400000;
+const HOUR = 3600000, DAY = 24 * HOUR;
+const TOP_N = 10;
 
 // ---------- helpers ----------
 const strip = (s = "") =>
   String(s).replace(/<[^>]*>/g, " ").replace(/&nbsp;/g, " ").replace(/&amp;/g, "&").replace(/&quot;/g, '"')
-    .replace(/&#39;|&apos;/g, "'").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/\s+/g, " ").trim();
+    .replace(/&#39;|&apos;|&#8217;/g, "'").replace(/&#8220;|&#8221;/g, '"').replace(/&lt;/g, "<").replace(/&gt;/g, ">")
+    .replace(/\s+/g, " ").trim();
 const text = (v) => (v == null ? "" : typeof v === "object" ? v["#text"] ?? "" : String(v));
 const host = (u) => { try { return new URL(u).hostname.replace(/^www\./, ""); } catch { return ""; } };
-const isTrusted = (domain) => TRUSTED_DOMAINS.some((d) => domain === d || domain.endsWith("." + d));
-const normTitle = (t) => t.toLowerCase().replace(/[^a-z0-9āčēģīķļņšūž ]/gi, "").split(" ").slice(0, 9).join(" ");
+const endsWithDomain = (domain, list) => list.some((d) => domain === d || domain.endsWith("." + d));
+const normTitle = (t) => t.toLowerCase().replace(/[^a-z0-9āčēģīķļņšūž ]/gi, "").split(" ").filter(Boolean).slice(0, 8).join(" ");
+const words = (s, n) => { const w = String(s).split(/\s+/); return w.length > n ? w.slice(0, n).join(" ") + "…" : s; };
+const cleanTitle = (t) => t.replace(/\s*\/\s*Article$/i, "").replace(/\s*\|\s*[^|]{2,30}$/, "").trim();
 
 async function fetchText(url, ms = 20000) {
-  const res = await fetch(url, { headers: { "User-Agent": UA }, signal: AbortSignal.timeout(ms) });
+  const res = await fetch(url, { headers: { "User-Agent": UA, "Accept-Language": "en,lv;q=0.8" }, signal: AbortSignal.timeout(ms), redirect: "follow" });
   if (!res.ok) throw new Error(`HTTP ${res.status}`);
   return res.text();
 }
 
+async function pool(items, n, fn) {
+  const queue = [...items];
+  await Promise.all(Array.from({ length: n }, async () => { while (queue.length) await fn(queue.shift()); }));
+}
+
+// ---------- reading feeds ----------
 async function readFeed(feed, sectionMaxAge) {
-  const xml = await fetchText(feed.url);
-  const doc = parser.parse(xml);
+  const doc = parser.parse(await fetchText(feed.url));
   const raw = doc?.rss?.channel?.item ?? doc?.feed?.entry ?? [];
   const items = Array.isArray(raw) ? raw : [raw];
   const maxAge = (feed.maxAgeDays ?? sectionMaxAge ?? 3) * DAY;
   const out = [];
   for (const it of items) {
     let title = strip(text(it.title));
-    const link = typeof it.link === "object" ? it.link["@href"] ?? text(it.link) : text(it.link);
+    let link = (typeof it.link === "object" ? it.link["@href"] ?? text(it.link) : text(it.link)).trim().replace(/^http:\/\//, "https://");
     const date = Date.parse(text(it.pubDate) || text(it.published) || text(it.updated) || text(it["dc:date"]));
-    let source = "", domain = host(link);
+    let source, domain;
     if (feed.type === "gnews") {
       source = text(it.source);
       domain = host(it.source?.["@url"] ?? "");
-      // Google News titles end with " - Publisher"
       if (source && title.endsWith(` - ${source}`)) title = title.slice(0, -(source.length + 3));
     } else {
-      source = strip(text(doc?.rss?.channel?.title)) || domain;
+      domain = host(link);
+      source = strip(text(doc?.rss?.channel?.title)).replace(/\s*[-–|:].*$/, "") || domain;
     }
-    const desc = feed.type === "gnews" ? "" : strip(text(it.description) || text(it.summary)).slice(0, 400);
+    title = cleanTitle(title);
+    const desc = feed.type === "gnews" ? "" : strip(text(it.description) || text(it.summary));
     if (!title || !link) continue;
     if (!Number.isNaN(date) && now - date > maxAge) continue;
-    const trusted = feed.trusted || isTrusted(domain);
+    const trusted = endsWithDomain(domain, TRUSTED_DOMAINS);
     if (feed.trustedOnly !== false && !trusted) continue;
     if (feed.mustMatch && !feed.mustMatch.test(`${title} ${desc}`)) continue;
-    out.push({ title, link, source: source || domain, domain, trusted, date: Number.isNaN(date) ? null : new Date(date).toISOString(), desc });
+    out.push({
+      title, link, source: source || domain, domain, trusted,
+      direct: feed.type !== "gnews", // direct publisher link → can be read inside the app
+      date: Number.isNaN(date) ? null : new Date(date).toISOString(),
+      desc: desc.slice(0, 500), coverage: 1,
+    });
     if (feed.limit && out.length >= feed.limit) break;
   }
   return out;
@@ -62,20 +78,49 @@ async function readFeed(feed, sectionMaxAge) {
 
 async function collect(section) {
   const results = await Promise.allSettled(section.feeds.map((f) => readFeed(f, section.maxAgeDays)));
-  const seen = new Set();
-  const items = [];
+  const byKey = new Map();
   results.forEach((r, i) => {
     if (r.status === "rejected") return console.warn(`  ! ${section.id} feed ${i}: ${r.reason?.message}`);
     for (const it of r.value) {
       const key = normTitle(it.title);
-      if (seen.has(key)) continue;
-      seen.add(key);
-      items.push(it);
+      const seen = byKey.get(key);
+      if (seen) {
+        seen.coverage++;                                   // same story in several places = more important
+        if (it.direct && !seen.direct) Object.assign(seen, { link: it.link, direct: true, desc: it.desc || seen.desc });
+      } else byKey.set(key, it);
     }
   });
-  items.sort((a, b) => (b.date ?? "").localeCompare(a.date ?? ""));
+  const items = [...byKey.values()];
   console.log(`  ${section.id}: ${items.length} items`);
-  return items.slice(0, 40);
+  return items;
+}
+
+// Ranking used when there's no AI (and to pick which stories the AI sees first)
+function score(it, section) {
+  const t = `${it.title} ${it.desc}`;
+  const age = it.date ? (now - Date.parse(it.date)) / HOUR : 48;
+  return it.coverage * 3
+    + (section.important?.test(t) ? 3 : 0)
+    + (endsWithDomain(it.domain, TOP_TIER) ? 2 : 0)
+    + (it.trusted ? 1 : 0)
+    + (age < 12 ? 2 : age < 24 ? 1 : 0)
+    + (it.direct ? 0.5 : 0);
+}
+
+// ---------- article text for the in-app reader ----------
+async function enrich(it) {
+  if (!it.direct || it.enriched) return;
+  it.enriched = true;
+  try {
+    const { document } = parseHTML(await fetchText(it.link, 15000));
+    const meta = (sel) => document.querySelector(sel)?.getAttribute("content")?.trim();
+    const img = meta('meta[property="og:image"]') || meta('meta[name="twitter:image"]');
+    if (img && /^https:\/\//.test(img)) it.image = img;
+    it.blurb = strip(meta('meta[property="og:description"]') || meta('meta[name="description"]') || "");
+    const article = new Readability(document).parse();
+    const body = strip(article?.textContent || "");
+    if (body.split(" ").length > 80) it.text = words(body, 450); // only used to write the summary, never published
+  } catch (e) { /* page blocked or slow – the story still shows, from its headline */ }
 }
 
 // ---------- market prices (best effort) ----------
@@ -94,54 +139,58 @@ async function prices() {
       const r = j.chart.result[0];
       const closes = (r.indicators?.quote?.[0]?.close ?? []).filter((c) => c != null);
       const price = r.meta.regularMarketPrice;
-      // compare with the last completed daily close before today's
       const prev = closes.length >= 2 ? closes[closes.length - 2] : null;
       out[key] = { name, usd: price, change24h: prev ? ((price - prev) / prev) * 100 : null };
-      await new Promise((ok) => setTimeout(ok, 1500)); // be gentle (rate limits)
+      await new Promise((ok) => setTimeout(ok, 1500));
     } catch (e) { console.warn(`  ! ${name} price:`, e.message); }
   }
   return out;
 }
 
-// ---------- AI summaries (optional) ----------
-const STORY_SCHEMA = {
-  type: "object",
-  additionalProperties: false,
-  required: ["tldr", "stories"],
+// ---------- AI: pick + rank the top 10 and write them short ----------
+const SCHEMA = {
+  type: "object", additionalProperties: false, required: ["tldr", "stories"],
   properties: {
     tldr: { type: "string" },
     stories: {
       type: "array",
       items: {
-        type: "object",
-        additionalProperties: false,
-        required: ["headline", "summary", "why_it_matters", "importance", "sources"],
+        type: "object", additionalProperties: false,
+        required: ["i", "title", "summary", "points", "why"],
         properties: {
-          headline: { type: "string" },
+          i: { type: "integer" },
+          title: { type: "string" },
           summary: { type: "string" },
-          why_it_matters: { type: "string" },
-          importance: { type: "string", enum: ["high", "medium", "low"] },
-          sources: { type: "array", items: { type: "integer" } },
+          points: { type: "array", items: { type: "string" } },
+          why: { type: "string" },
         },
       },
     },
   },
 };
 
-async function summarise(client, section, items, extra = "") {
-  if (!items.length) return null;
-  const list = items.map((it, i) => `[${i}] ${it.title} — ${it.source}${it.trusted ? "" : " (UNVERIFIED SOURCE)"} (${it.date?.slice(0, 10) ?? "?"})${it.desc ? `\n    ${it.desc}` : ""}`).join("\n");
-  const prompt = `You write a short morning news brief for a busy young professional. Section: "${section.title}".
-Focus: ${section.focus}
+async function aiRank(client, section, cands, extra) {
+  const list = cands.map((c, i) =>
+    `[${i}] ${c.title}\n    source: ${c.source}${c.trusted ? "" : " (unverified)"} · ${c.date?.slice(0, 16).replace("T", " ") ?? "?"} · in ${c.coverage} outlet(s)` +
+    (c.text ? `\n    article: ${c.text}` : c.blurb || c.desc ? `\n    teaser: ${words(c.blurb || c.desc, 60)}` : "")).join("\n");
+
+  const prompt = `You edit a morning news app. The reader has 10 minutes and wants it SHORT and SIMPLE.
+Section: "${section.title}". What matters: ${section.focus}
 ${extra}
-Below are today's headlines (numbered). Use ONLY facts stated in them — do not add numbers, names or events that are not in the list. If headlines conflict, say so. Ignore items that are off-topic, minor, or duplicates.
 
-Return:
-- tldr: 1–2 plain-English sentences on the single most important thing today.
-- stories: the 3–6 most important stories, most important first. Each: a short headline (max 10 words), a summary (max 2 short sentences, no jargon — explain terms like "OPEC+" or "ETF" briefly if used), why_it_matters (1 sentence), importance, and sources = the [numbers] of the headlines it is based on.
-Write in English even if headlines are Latvian.
+Pick the most important stories from the numbered list and RANK them, most important first (max ${TOP_N}).
+Rank by: how big the impact is (money, markets, people, laws, arrests), how new it is, and how many outlets cover it.
+Leave out small, routine or off-topic stories even if that means fewer than ${TOP_N}. Merge duplicates (use the best one).
 
-Headlines:
+Write in very simple English (short words, short sentences, no jargon; translate Latvian):
+- title: max 8 words
+- summary: 1 sentence, max 20 words
+- points: 2–3 bullets, each max 12 words (only if there is article text; otherwise 0–1)
+- why: why it matters to the reader, max 15 words
+- tldr: today's single most important thing, max 20 words
+Use ONLY facts in the list. Never invent numbers, names or events. "i" = the story's [number].
+
+Stories:
 ${list}`;
 
   const res = await client.beta.messages.create({
@@ -149,17 +198,28 @@ ${list}`;
     max_tokens: 16000,
     betas: ["server-side-fallback-2026-07-01"],
     fallbacks: "default",
-    output_config: { effort: "low", format: { type: "json_schema", schema: STORY_SCHEMA } },
+    output_config: { effort: "low", format: { type: "json_schema", schema: SCHEMA } },
     messages: [{ role: "user", content: prompt }],
   });
   if (res.stop_reason === "refusal") throw new Error("model declined");
   const out = JSON.parse(res.content.filter((b) => b.type === "text").map((b) => b.text).join(""));
-  out.stories = out.stories.map((s) => ({
-    ...s,
-    links: [...new Set(s.sources)].filter((i) => items[i]).map((i) => ({ url: items[i].link, source: items[i].source })),
-  }));
-  return out;
+  const used = new Set();
+  const stories = out.stories.filter((s) => cands[s.i] && !used.has(s.i) && used.add(s.i)).slice(0, TOP_N)
+    .map((s) => ({ ...story(cands[s.i]), title: s.title, summary: s.summary, points: s.points.slice(0, 3), why: s.why }));
+  return { tldr: out.tldr, stories };
 }
+
+function story(c) {
+  return {
+    title: c.title,
+    summary: c.blurb || c.desc ? words(c.blurb || c.desc, 25) : null,
+    points: [], why: null,
+    source: c.source, url: c.link, date: c.date, image: c.image ?? null,
+    readable: !!(c.text || c.blurb), trusted: c.trusted, coverage: c.coverage,
+  };
+}
+
+const watchItem = (c) => ({ title: c.title, source: c.source, url: c.link, date: c.date, trusted: c.trusted });
 
 // ---------- main ----------
 async function main() {
@@ -172,28 +232,34 @@ async function main() {
   if (process.env.ANTHROPIC_API_KEY) {
     const { default: Anthropic } = await import("@anthropic-ai/sdk");
     client = new Anthropic();
-  } else console.log("No ANTHROPIC_API_KEY: headlines only (no AI summaries).");
+  } else console.log("No ANTHROPIC_API_KEY: ranking by rules, no AI summaries.");
 
   const sections = [];
   for (const s of SECTIONS.filter((x) => !x.parent)) {
+    let items = raw[s.id].map((it) => ({ ...it, score: score(it, s) })).sort((a, b) => b.score - a.score);
+    if (!client && s.relevant) items = items.filter((it) => s.relevant.test(`${it.title} ${it.desc}`));
+
+    const cands = items.slice(0, client ? 35 : TOP_N);
+    await pool(cands.filter((c) => c.direct).slice(0, client ? 15 : TOP_N), 4, enrich);
+
     let extra = "";
-    if (s.id === "eth" && market.eth) {
-      extra = `Market data (CoinGecko): ETH is $${market.eth.usd?.toFixed(0)}, ${market.eth.change24h?.toFixed(1)}% in 24h${market.eth.change7d != null ? `, ${market.eth.change7d.toFixed(1)}% in 7 days` : ""}. Make the tldr explain why ETH moved, based on the headlines; if headlines don't explain it, say the move has no clear single cause.`;
-    }
-    if (s.id === "oil" && market.brent) {
-      extra = `Market data: Brent $${market.brent.usd?.toFixed(2)} (${market.brent.change24h?.toFixed(1)}% vs previous close)${market.wti ? `, WTI $${market.wti.usd?.toFixed(2)}` : ""}.`;
-    }
-    let ai = null;
+    if (s.id === "eth" && market.eth) extra = `Market: ETH $${market.eth.usd?.toFixed(0)}, ${market.eth.change24h?.toFixed(1)}% in 24h${market.eth.change7d != null ? `, ${market.eth.change7d.toFixed(1)}% in 7 days` : ""}. The tldr must say why ETH moved, from the stories; if they don't explain it, say there's no clear single reason.`;
+    if (s.id === "oil" && market.brent) extra = `Market: Brent $${market.brent.usd?.toFixed(2)} (${market.brent.change24h?.toFixed(1)}% vs previous close)${market.wti ? `, WTI $${market.wti.usd?.toFixed(2)}` : ""}.`;
+
+    let result = null;
     if (client) {
-      try { ai = await summarise(client, s, raw[s.id], extra); }
-      catch (e) { console.warn(`  ! AI summary for ${s.id} failed: ${e.message}`); }
+      try { result = await aiRank(client, s, cands, extra); }
+      catch (e) { console.warn(`  ! AI for ${s.id} failed, using rules: ${e.message}`); }
     }
-    const section = { id: s.id, title: s.title, emoji: s.emoji, tldr: ai?.tldr ?? null, stories: ai?.stories ?? null, headlines: raw[s.id].slice(0, ai ? 12 : 10) };
-    if (s.id === "oil") {
-      const sw = raw.stonewin ?? [];
-      section.watch = { title: "Stonewin Watch", items: sw.slice(0, 8), note: sw.length ? null : "No Stonewin news in the last 90 days." };
-    }
-    sections.push(section);
+    const stories = (result?.stories ?? cands.slice(0, TOP_N).map(story)).map((st, i) => ({ rank: i + 1, ...st }));
+
+    const watches = SECTIONS.filter((w) => w.parent === s.id).map((w) => {
+      const its = raw[w.id].sort((a, b) => (b.date ?? "").localeCompare(a.date ?? "")).slice(0, 8).map(watchItem);
+      return { id: w.id, title: w.title, items: its, note: its.length ? null : "No news in the last 90 days." };
+    });
+
+    sections.push({ id: s.id, title: s.title, short: s.short, emoji: s.emoji, tldr: result?.tldr ?? null, stories, watches });
+    console.log(`  → ${s.id}: ${stories.length} ranked (${stories.filter((x) => x.readable).length} readable in app)`);
   }
 
   const date = new Date().toISOString().slice(0, 10);
@@ -202,15 +268,14 @@ async function main() {
   await fs.writeFile(path.join(DATA, "news.json"), JSON.stringify(brief, null, 1));
   await fs.writeFile(path.join(DATA, "archive", `${date}.json`), JSON.stringify(brief));
 
-  // keep an index of the last 30 days for the "previous days" picker
   const files = (await fs.readdir(path.join(DATA, "archive"))).filter((f) => /^\d{4}-\d\d-\d\d\.json$/.test(f)).sort().reverse();
   for (const f of files.slice(30)) await fs.unlink(path.join(DATA, "archive", f));
   await fs.writeFile(path.join(DATA, "archive", "index.json"), JSON.stringify(files.slice(0, 30).map((f) => f.slice(0, 10))));
 
-  // one-line text for the phone notification
-  const top = sections.map((s) => `${s.emoji} ${s.tldr ?? s.headlines[0]?.title ?? "No major news"}`).join("\n");
-  await fs.writeFile(path.join(DATA, "notification.txt"), top.slice(0, 1000));
-  console.log("Done:", sections.map((s) => `${s.id}=${s.headlines.length}`).join(" "));
+  // phone notification: the #1 story of each section
+  const note = sections.map((s) => `${s.emoji} ${s.tldr ?? s.stories[0]?.title ?? "No big news today"}`).join("\n");
+  await fs.writeFile(path.join(DATA, "notification.txt"), note.slice(0, 1000));
+  console.log("Done.");
 }
 
 main().catch((e) => { console.error(e); process.exit(1); });

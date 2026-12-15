@@ -1,5 +1,5 @@
 // Offline support: app shell is cached; news is fetched fresh, falling back to the last copy.
-const CACHE = "na-v2";
+const CACHE = "na-v3";
 const SHELL = ["./", "index.html", "styles.css", "app.js", "manifest.webmanifest", "icons/icon.svg", "icons/icon-192.png"];
 
 self.addEventListener("install", (e) => {

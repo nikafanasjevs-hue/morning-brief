@@ -4,9 +4,11 @@ A phone app (installable web app) that gives you a **~10-minute daily brief** in
 
 | Tab | What's in it |
 |---|---|
-| 🛢️ **Oil & Commodity Trading** | Oil prices (Brent/WTI) and why they moved, OPEC+, sanctions, trading houses (Vitol, Trafigura, Glencore, Gunvor, Mercuria…), tenders, plus a **Stonewin Watch** box (any Stonewin news from the last 90 days) |
-| 🏗️ **Latvia: Construction & Corruption** | KNAB cases, procurement/tender scandals, building cartels, Rail Baltica, big public projects. Latvian-language sources are included and translated |
+| 🛢️ **Oil & Commodity Trading** | Only big oil news and what affects Stonewin: fuel prices, military fuel tenders (NATO/DLA), ship fuel (bunkering), sanctions, shipping disruptions, trading houses. Plus a **Stonewin Watch** box |
+| 🏗️ **Latvia: Construction & Corruption** | KNAB cases, procurement/tender scandals, building cartels, Rail Baltica, big public projects (Latvian sources translated), plus a **Company Watch** box for SIA BAGS, SIA Car Design Solutions, SIA Ģeoeksperts and SIA RP Infra |
 | 💎 **Ethereum** | ETH price (24h / 7d) and the news behind the move: ETFs, regulation, upgrades, hacks, macro (Fed, inflation) |
+
+Each tab shows the **top 10 stories, ranked**, in short simple English. Tap a story to read it inside the app.
 
 It updates **every morning at ~06:15 Riga time** and can push a notification to your phone.
 
