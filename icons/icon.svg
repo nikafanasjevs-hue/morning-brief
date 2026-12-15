@@ -1,8 +1,28 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-  <rect width="512" height="512" fill="#0f1722"/>
-  <circle cx="256" cy="300" r="120" fill="#e0a100"/>
-  <rect x="0" y="300" width="512" height="212" fill="#0f1722"/>
-  <rect x="96" y="320" width="320" height="18" rx="9" fill="#e9edf2"/>
-  <rect x="136" y="364" width="240" height="18" rx="9" fill="#93a0b0"/>
-  <rect x="176" y="408" width="160" height="18" rx="9" fill="#5b5fc7"/>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1b2433"/>
+      <stop offset="1" stop-color="#0a0f17"/>
+    </linearGradient>
+    <linearGradient id="gold" gradientUnits="userSpaceOnUse" x1="110" y1="140" x2="410" y2="380">
+      <stop offset="0" stop-color="#f6e1a6"/>
+      <stop offset="0.55" stop-color="#d9a441"/>
+      <stop offset="1" stop-color="#a8701f"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.42" r="0.5">
+      <stop offset="0" stop-color="#d9a441" stop-opacity="0.18"/>
+      <stop offset="1" stop-color="#d9a441" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="512" height="512" fill="url(#bg)"/>
+  <rect width="512" height="512" fill="url(#glow)"/>
+  <!-- N and A joined into one monogram: the N's last stroke becomes the A's first leg -->
+  <g fill="none" stroke="url(#gold)" stroke-width="26" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M118 360 V152 L262 360 V152"/>
+    <path d="M262 360 L328 152 L394 360"/>
+    <path d="M290 280 H366"/>
+  </g>
+  <!-- thin rule + small sun: a morning brief -->
+  <path d="M118 410 H394" stroke="#d9a441" stroke-opacity="0.35" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="256" cy="410" r="9" fill="#f6e1a6"/>
 </svg>

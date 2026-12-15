@@ -122,7 +122,7 @@ $("#install-btn").onclick = async () => { installPrompt?.prompt(); installPrompt
 $("#settings-btn").onclick = () => $("#settings").showModal();
 $("#copy-topic").onclick = () => navigator.clipboard?.writeText($("#topic").textContent);
 $("#share-btn").onclick = async () => {
-  const data = { title: "Morning Brief", text: "Daily 10-min brief: oil & trading, Latvia construction & corruption, Ethereum", url: location.href.split("?")[0] };
+  const data = { title: "NA", text: "Daily 10-min brief: oil & trading, Latvia construction & corruption, Ethereum", url: location.href.split("?")[0] };
   if (navigator.share) navigator.share(data).catch(() => {});
   else { await navigator.clipboard?.writeText(data.url); alert("Link copied!"); }
 };

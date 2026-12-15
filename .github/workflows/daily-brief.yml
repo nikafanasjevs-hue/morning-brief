@@ -40,7 +40,7 @@ jobs:
           APP_URL: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/
         run: |
           curl -sS --fail \
-            -H "Title: ☀️ Your Morning Brief is ready" \
+            -H "Title: NA - your morning brief is ready" \
             -H "Click: $APP_URL" \
             -H "Tags: newspaper" \
             --data-binary @data/notification.txt \

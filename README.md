@@ -1,4 +1,4 @@
-# ☀️ Morning Brief
+# NA: your morning brief
 
 A phone app (installable web app) that gives you a **~10-minute daily brief** in 3 sections:
 

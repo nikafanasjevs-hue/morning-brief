@@ -93,3 +93,5 @@ code { background: var(--bg); padding: 2px 6px; border-radius: 6px; font-size: 1
 .btn.ghost { background: transparent; color: var(--ink); border: 1px solid var(--line); }
 .link-btn { background: none; border: 0; color: var(--eth); font: inherit; font-size: 13px; cursor: pointer; text-decoration: underline; }
 [hidden]{display:none!important}
+.brand { display: flex; align-items: center; gap: 10px; letter-spacing: 0.06em; }
+.brand img { border-radius: 8px; }
