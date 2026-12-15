@@ -1,24 +1,24 @@
 {
- "generatedAt": "2026-12-15T16:35:32.190Z",
+ "generatedAt": "2026-12-15T17:03:43.302Z",
  "date": "2026-12-15",
  "aiSummaries": false,
- "ntfyTopic": null,
+ "ntfyTopic": "morning-brief-10ea69980b6f",
  "market": {
   "eth": {
-   "usd": 1382.7,
-   "eur": 1285.81,
-   "change24h": -4.76701578598634,
-   "change7d": -3.211571664044172
+   "usd": 1384.9,
+   "eur": 1286.97,
+   "change24h": -4.327750805615886,
+   "change7d": -3.0575725736130535
   },
   "brent": {
    "name": "Brent",
-   "usd": 81.48,
-   "change24h": -3.8924260755034656
+   "usd": 81.59,
+   "change24h": -3.7626784916584164
   },
   "wti": {
    "name": "WTI",
-   "usd": 75.78,
-   "change24h": -2.244577810133374
+   "usd": 75.83,
+   "change24h": -2.180078323336158
   }
  },
  "sections": [
@@ -29,6 +29,15 @@
    "tldr": null,
    "stories": null,
    "headlines": [
+    {
+     "title": "Economist's Chair: Oil Market Outlook",
+     "link": "https://news.google.com/rss/articles/CBMinwFBVV95cUxPQTIteEV4allVbTd5VllEaGlxVl9jaG1Ed0t6S3NOcHA1a1ZFYTAtTzdCTDlubFh2Mnp2TFZsNm5UTDVsaVVQRWgxS1VJSFJIWjRMNFN4T0o4eEl3cmdnYUxnbk1XZE5zRzIzajRQX3BjMzF0VHFfeHhETmtfUWk5VlZjSmVhZ014ckszVGZiOEgteEVOUHcyM2hMVXZsa3M?oc=5",
+     "source": "Argus Media",
+     "domain": "argusmedia.com",
+     "trusted": true,
+     "date": "2026-12-15T16:42:45.000Z",
+     "desc": ""
+    },
     {
      "title": "COMMENTARY: BP's modest ambitions still hinge on high oil prices",
      "link": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxQYW9tRWRFNFF4TGtrTjRCRTRFOU5DNU1fVmFkM1pXelVwRE9STDczSnJVb0c0eHg1MXMzamV1QWhqY3ByMldoR3hubnRDaVRNWERhRVc3RURMRmlLS0NkNmFiLWxMREtMSkdJSlFRRXhWVWlfSU5GZXJFeEppRllGVGUwY0FlQmdOdngwYmlTQi1mMl95aElnd2JPMEtWc2VyYm5ERmxIMlNDbWFnWEppaEFzaWdLWUFl?oc=5",
@@ -75,6 +84,24 @@
      "desc": ""
     },
     {
+     "title": "UK court rejects Mercuria lawsuit against Baltic Exchange freight benchmark",
+     "link": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxOSk5zWjVEcVA0RXd5dEZVOVlJdlhpSlJOMUI4eTJjLVR5OG5SbzloYkNpQnlsSVVORGJuZll5ZlRCMl85ZlVWY0w4OG4tcF9CdDVIT2h3X0VKQ3BhX2lBVmxDUGNDNzRKcGs0alRONmlzYUNDQUZlS3d3M0FDYndNNVlqRGR3R01aT3AxSENSUjVXVUc2Ung4TTItX3J5cXBiQVZsYmliTG1xeVU5UVVnS0thdmFyM3NldWFiRTJWRFc?oc=5",
+     "source": "Reuters",
+     "domain": "reuters.com",
+     "trusted": true,
+     "date": "2026-12-15T16:16:58.000Z",
+     "desc": ""
+    },
+    {
+     "title": "Oil Falls Further as Global Surplus Prospects Outweigh Hormuz Risks",
+     "link": "https://news.google.com/rss/articles/CBMirAFBVV95cUxNODNPbTlrTDk3MmROaUdxTnNzSjZXNjFaR3VDMWZwMjlWMDh4NksyUUZBYVBfUWp0R0Z0WnZtcGVzVDQySW0xa1R6QTNVbzZWNmphU19sTE9PaV9vaXVVMlBCcW05RlVrNzRtTGI3NGVKTi05cWRETE1pSTFvZFBja2FHVEJyenhkR3N3SXFWbVBPdVZiUWZfVThnZEN0NTQ3WWtxVk05aWF3WlJm?oc=5",
+     "source": "WSJ",
+     "domain": "wsj.com",
+     "trusted": true,
+     "date": "2026-12-15T16:06:00.000Z",
+     "desc": ""
+    },
+    {
      "title": "BP flags up to $4 billion in share buybacks, likely from end-2027",
      "link": "https://news.google.com/rss/articles/CBMiogFBVV95cUxNdUdzd0xBT2h3UW01YmZXeTdydi1MMHdyYVQxOUZZYW8tcDBPbWZXSmZKRVM3Tk5vYjRXalNxZTFqZk1nZkxBWGJpeVQwLVB4YWIyTEtJNF9Od2VRLXRfZDVnUDhrTFR6aTBidjB6ZGRIaHBJekNzM1Mzb290djR4Um1DcE9BVUFQX0lOdm16WXp0SmhtQm82TmFGdmtMWF9tUkE?oc=5",
      "source": "Reuters",
@@ -90,33 +117,6 @@
      "domain": "rigzone.com",
      "trusted": true,
      "date": "2026-12-15T15:29:00.000Z",
-     "desc": ""
-    },
-    {
-     "title": "UK court rejects Mercuria lawsuit against Baltic Exchange freight benchmark",
-     "link": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxOSk5zWjVEcVA0RXd5dEZVOVlJdlhpSlJOMUI4eTJjLVR5OG5SbzloYkNpQnlsSVVORGJuZll5ZlRCMl85ZlVWY0w4OG4tcF9CdDVIT2h3X0VKQ3BhX2lBVmxDUGNDNzRKcGs0alRONmlzYUNDQUZlS3d3M0FDYndNNVlqRGR3R01aT3AxSENSUjVXVUc2Ung4TTItX3J5cXBiQVZsYmliTG1xeVU5UVVnS0thdmFyM3NldWFiRTJWRFc?oc=5",
-     "source": "Reuters",
-     "domain": "reuters.com",
-     "trusted": true,
-     "date": "2026-12-15T15:12:47.000Z",
-     "desc": ""
-    },
-    {
-     "title": "Trafigura-backed ZeroNorth signs up Volare Shipping VLCC fleet",
-     "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxPOWV4Q1hVSXk4SGloVHh6M1pYVXc4OFBxZ2xoaGdEQ3ZZcUJfdmhDeHphNG95YVlFZGE1S1d3TVRSdm9vM21TWmsxak5nNlFtR3p1dTBpR3p1Z181ZEpLR0VJcDNRWEVDOXRjaU5na3E1dDVIQ2J6RTFJczJMblAwaXV3akh0eFdJTGxXU093Uk54VXJ6OG05OVR6QV9LUE8yLUNxcjVaeFdJVUdrcnNzMFdCTQ?oc=5",
-     "source": "TradeWinds News",
-     "domain": "tradewindsnews.com",
-     "trusted": true,
-     "date": "2026-12-15T14:53:47.000Z",
-     "desc": ""
-    },
-    {
-     "title": "Baltic Exchange wins landmark VLCC battle with Mercuria",
-     "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPSElrRW5oR0hhcE9mbEh1MDJNbmlNc2NaWGlSSTAyWklad1JqTEc0cU9UT0dzV2RrQXRMc0cxVFJTNnZxUHBxd2JLcGJuQlNqUEVnb2NmUEk3OC15djJkQ24xa09WUGNka1U5dEwxaEhma1hTdk1aakxkQUlGTlZvLWJhaVl4OTdacGpHMlRkQWp2cVlPcEhOSGJTWmV1LUd0RFJUcEVCVXJFZw?oc=5",
-     "source": "TradeWinds News",
-     "domain": "tradewindsnews.com",
-     "trusted": true,
-     "date": "2026-12-15T14:45:00.000Z",
      "desc": ""
     }
    ],
@@ -233,6 +233,15 @@
    "stories": null,
    "headlines": [
     {
+     "title": "Coinbase fast-tracks post-quantum vault upgrade, cryptography chief says it's 'all hands on deck'",
+     "link": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxNU00zUEdCdUQwMEttTktyeHVKdEg3Y2FSQUIzcWxQX21jdnNYeWx3WlpRZ2h2YzJHWWFiY0V0ZlJKVVpCWWZDVEhvWEV6WlpEcUlxUE1SX2VWR0NfNXJsRFQtb2dpcUZpcjlMX3FNeGlNQXF5Z2tUaTBTT0dOZ3hCNndBSm0wSG4wdnN1clRKTVlZX0poNnNpMkhoS2ZLcnY1WG1JSDNfd04xeTZCRi1VSENKTEIzTjFxMHBMMmNxVU9MWTFEdGEzM0t0dmdvU3JFOG5TcVMzMDNVVi1LWXplcw?oc=5",
+     "source": "The Block",
+     "domain": "theblock.co",
+     "trusted": true,
+     "date": "2026-12-15T16:39:00.000Z",
+     "desc": ""
+    },
+    {
      "title": "Share of bitcoin supply held at a loss hits 11-year high as BTC erases first weekly gain since October",
      "link": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxNeXRzbmxwVVFVRi1janhvTTVLOHRVdXJhWV9rNWNzakpWUVJJN09pVVNVc3VsdXFBb085eEY4VUQwQk80SkZVMGxOVEt5Q1Q1em5Wd0RZR2xJa1ZoUXVINDhqcXlqWnR6OGczVFBGVVBkMlM3TjVyM1h5NDA4VWFjb3h0dGluY1NldWwza1FlU1NuWF9jdzdDWEJMSnVzLXZxd3NxQUR0TFdCZ3ZnX2dHLTVWYlNHMDhVQW9VUmx3Sm94MkcyaDdBaU01UEFHWnRGM283SkxFSlA4ZFd3?oc=5",
      "source": "The Block",
@@ -269,6 +278,15 @@
      "desc": ""
     },
     {
+     "title": "Gold pares gains as inflation fears keep Fed hike bets alive",
+     "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxQdjlDZGVwQXNYcTZPSVZkSldjRnhHclgtQ3FJOWJTTjdkUndZU1NDdUZ3SUxkUXNmUnREM0VlWjU5M1ctV3lRWDRtcldLMm5PSmVCVnhETTItZlFBTGx0b3ByYzU1WHRzZldCRlhva2tlMUZyRFh0QktjaWwtY0dSS1Jmdm9VclFnWE13Nm1uRDNaUnFh?oc=5",
+     "source": "Reuters",
+     "domain": "reuters.com",
+     "trusted": true,
+     "date": "2026-12-15T14:29:39.000Z",
+     "desc": ""
+    },
+    {
      "title": "European shares retreat, US futures attempt rebound ahead of inflation data",
      "link": "https://news.google.com/rss/articles/CBMigwFBVV95cUxQWnVEZ2YwcUxkRXYyYks4U09MWFNxMnhObWtHSk9rNUtlLU5lbjFJRVdYSTcyMkpOOG1pX1hFYXlHekhNeXZFQ3UxMG80akNFRWFSMTNTZ3AtdDhLNUpBaVFMZF8xM1h3dGxsQi04aE1SU0ozQjhlT1hyRzlGcGN1UnlRSQ?oc=5",
      "source": "Reuters",
@@ -302,24 +320,6 @@
      "domain": "theblock.co",
      "trusted": true,
      "date": "2026-12-15T13:35:00.000Z",
-     "desc": ""
-    },
-    {
-     "title": "Chainlink brings real-time NYSE stock and ETF data to 70+ blockchains",
-     "link": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxQcW5WU09sell1WkFqcTBGQmx4WGlUa0NGN3Z2QWJxc3luWVk2Qy1sV01ZTXFMR2VLcGFYNThocXdYTDlNZ1Y1S2RVNFdYUEQ0X25WRU1xWjFnMUtCaXhoN1lGVlJBbjV1SEQzdDktOVRSVEVfQXoxRlVpaWNRRVhwRm5fZlRxdTl0Slh2TFdiX1ZkQTBQU2NnaUMxbE9ENHZKcWZnVGd4OWs?oc=5",
-     "source": "The Block",
-     "domain": "theblock.co",
-     "trusted": true,
-     "date": "2026-12-15T13:31:00.000Z",
-     "desc": ""
-    },
-    {
-     "title": "Swiss bank Swissquote signs USDC transfer with NIST post-quantum algorithm",
-     "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxOR05nT3RPaU93aXhuTDNzNC1fd2V2VTJmc3NBMTVfbTNJYlU0M2ZJZEE1Qk9OaUhsbE9JYmlNZzYyZGp5MV9ybmMtblZLNzA1alVGY19xMEE1TlFieGNubFctTnV5SXhReG9reUFmYWJHbzJoZXJENUUzd3ROUTZUbTdkNy1kbldTMVI0eVpuR01RQ3hpTzhvZWhXVU9IOG5tLXVycWlrVnA4cEU1cWw1cHRMQnM?oc=5",
-     "source": "The Block",
-     "domain": "theblock.co",
-     "trusted": true,
-     "date": "2026-12-15T13:00:00.000Z",
      "desc": ""
     }
    ]
