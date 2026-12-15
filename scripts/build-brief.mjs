@@ -217,20 +217,39 @@ async function askClaude(client, prompt) {
 
 // Free option: GitHub Models, using the workflow's own GITHUB_TOKEN (needs `models: read`)
 async function askGitHubModels(prompt) {
-  const res = await fetch("https://models.github.ai/inference/chat/completions", {
-    method: "POST",
-    headers: { Authorization: `Bearer ${process.env.GITHUB_TOKEN}`, "Content-Type": "application/json", Accept: "application/json" },
-    body: JSON.stringify({
-      model: process.env.GITHUB_MODEL || "openai/gpt-4.1-mini",
-      messages: [{ role: "user", content: prompt }],
-      response_format: { type: "json_schema", json_schema: { name: "brief", strict: true, schema: SCHEMA } },
-      max_tokens: 3000,
-    }),
-    signal: AbortSignal.timeout(90000),
-  });
-  if (!res.ok) throw new Error(`GitHub Models HTTP ${res.status}: ${(await res.text()).slice(0, 200)}`);
-  const j = await res.json();
-  return JSON.parse(j.choices[0].message.content);
+  const call = async (responseFormat) => {
+    const res = await fetch("https://models.github.ai/inference/chat/completions", {
+      method: "POST",
+      headers: {
+        Accept: "application/vnd.github+json",
+        Authorization: `Bearer ${process.env.GITHUB_TOKEN}`,
+        "X-GitHub-Api-Version": "2022-11-28",
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        model: process.env.GITHUB_MODEL || "openai/gpt-4.1-mini",
+        messages: [
+          { role: "system", content: "Reply with one JSON object only, matching the requested fields." },
+          { role: "user", content: prompt + `\n\nReply as JSON: {"tldr": string, "stories": [{"i": number, "title": string, "summary": string, "points": [string], "why": string}]}` },
+        ],
+        response_format: responseFormat,
+        max_tokens: 3000,
+      }),
+      signal: AbortSignal.timeout(90000),
+    });
+    const body = await res.text();
+    if (!res.ok) throw new Error(`HTTP ${res.status}: ${body.slice(0, 200)}`);
+    let j;
+    try { j = JSON.parse(body); } catch { throw new Error(`not JSON (${res.headers.get("content-type")}): ${body.slice(0, 120)}`); }
+    const content = j.choices?.[0]?.message?.content ?? "";
+    return JSON.parse(content.replace(/^```(?:json)?\s*|\s*```$/g, ""));
+  };
+  try {
+    return await call({ type: "json_schema", json_schema: { name: "brief", strict: true, schema: SCHEMA } });
+  } catch (e) {
+    console.warn(`  ! GitHub Models (schema) failed: ${e.message} – retrying with plain JSON`);
+    return await call({ type: "json_object" });
+  }
 }
 
 function story(c) {
