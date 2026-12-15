@@ -1,25 +1,25 @@
 {
- "generatedAt": "2026-12-15T17:16:45.097Z",
+ "generatedAt": "2026-12-15T17:18:02.642Z",
  "date": "2026-12-15",
  "aiSummaries": false,
  "aiProvider": "github",
  "ntfyTopic": "morning-brief-10ea69980b6f",
  "market": {
   "eth": {
-   "usd": 1388.16,
-   "eur": 1289.45,
-   "change24h": -3.9319324440179817,
-   "change7d": -2.829373921428765
+   "usd": 1387.03,
+   "eur": 1288.26,
+   "change24h": -3.8917464166715745,
+   "change7d": -2.9084734542411184
   },
   "brent": {
    "name": "Brent",
-   "usd": 81.59,
-   "change24h": -3.7626784916584164
+   "usd": 81.54,
+   "change24h": -3.821654666133435
   },
   "wti": {
    "name": "WTI",
-   "usd": 75.83,
-   "change24h": -2.180078323336158
+   "usd": 75.78,
+   "change24h": -2.244577810133374
   }
  },
  "sections": [
@@ -60,6 +60,20 @@
     },
     {
      "rank": 3,
+     "title": "Mercuria Loses Case Over Baltic Exchange Iran War Tanker Rates",
+     "summary": null,
+     "points": [],
+     "why": null,
+     "source": "Bloomberg",
+     "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNVHpka1hfeTZ2dC1WU2tXRzBSTjc1RmhWcHhBM0dWYVoxUzd2UEREVnl6NGZaQXFqZ2duSEthd18tZVVURGluV3RENHpzNm5lS2xLZlFYcEluYkJWTzRjLUkwR055QkQ4WHZRMnFUWFhvajhZUFE4RGh4Q08wY2lYb0tVazhvTEluUXc0MUZMaVBHWlFYeWtsQ1p4Tm4zY2VENzJPU2FkR2FiY0lYbUh6cHhvOA?oc=5",
+     "date": "2026-12-15T14:42:59.000Z",
+     "image": null,
+     "readable": false,
+     "trusted": true,
+     "coverage": 2
+    },
+    {
+     "rank": 4,
      "title": "USA to Take Bigger Slice of Crude Oil Output Pie in 2026",
      "summary": "U.S. crude oil production is expected to make up almost 20 percent of global crude oil output in 2026, the U.S. Energy Information Administration outlined…",
      "points": [],
@@ -73,7 +87,7 @@
      "coverage": 2
     },
     {
-     "rank": 4,
+     "rank": 5,
      "title": "November Sees Biggest Ever Monthly Oil Price Drop",
      "summary": "Last month's oil price was down roughly $30 from the October average, analysis by the S&P Global Energy Crude Oil Markets team highlighted.",
      "points": [],
@@ -87,7 +101,7 @@
      "coverage": 2
     },
     {
-     "rank": 5,
+     "rank": 6,
      "title": "Exxon told senators a proposed oil windfall tax would raise fuel costs",
      "summary": null,
      "points": [],
@@ -101,7 +115,7 @@
      "coverage": 2
     },
     {
-     "rank": 6,
+     "rank": 7,
      "title": "Oil prices fall on surplus concerns, even as Saudi Arabia cuts output",
      "summary": null,
      "points": [],
@@ -115,7 +129,7 @@
      "coverage": 1
     },
     {
-     "rank": 7,
+     "rank": 8,
      "title": "Oil Falls Further as Global Surplus Prospects Outweigh Hormuz Risks",
      "summary": null,
      "points": [],
@@ -129,7 +143,7 @@
      "coverage": 1
     },
     {
-     "rank": 8,
+     "rank": 9,
      "title": "Oil Trades Near Four-Month Low as Glut Outweighs Hormuz Risks",
      "summary": null,
      "points": [],
@@ -143,7 +157,7 @@
      "coverage": 1
     },
     {
-     "rank": 9,
+     "rank": 10,
      "title": "Economist's Chair: Oil Market Outlook",
      "summary": null,
      "points": [],
@@ -151,20 +165,6 @@
      "source": "Argus Media",
      "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxPQTIteEV4allVbTd5VllEaGlxVl9jaG1Ed0t6S3NOcHA1a1ZFYTAtTzdCTDlubFh2Mnp2TFZsNm5UTDVsaVVQRWgxS1VJSFJIWjRMNFN4T0o4eEl3cmdnYUxnbk1XZE5zRzIzajRQX3BjMzF0VHFfeHhETmtfUWk5VlZjSmVhZ014ckszVGZiOEgteEVOUHcyM2hMVXZsa3M?oc=5",
      "date": "2026-12-15T16:42:45.000Z",
-     "image": null,
-     "readable": false,
-     "trusted": true,
-     "coverage": 1
-    },
-    {
-     "rank": 10,
-     "title": "Oil Futures Back in the Red on Oversupply Concerns",
-     "summary": null,
-     "points": [],
-     "why": null,
-     "source": "WSJ",
-     "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxOMm5QNHlrNk1ENjV1ZWF1NkcxUzBpNjdObzJIWUZwZDFtbFJWazJ6MmFkZDdwc0tEZFpEelQtSnBiVFJMY3RPR1dGZExFSnlheEJjODI3NFFMT3NncmFnUWpTbkc0TVZCZVc0NWs1TzZSaFJaME1RMHNhdmp0OWJnNnBnblp6WnY4S3RSNm9qMFhqQjI2WHc2S0NRcjdPNExGZXZmVVZuOER3cEtUWnVVYXBuRGY?oc=5",
-     "date": "2026-12-15T14:42:00.000Z",
      "image": null,
      "readable": false,
      "trusted": true,
@@ -360,20 +360,6 @@
     },
     {
      "rank": 2,
-     "title": "Ethereum staking queues tilt more than 4 to 1 toward exits after market selloff",
-     "summary": "Ethereum's staking exit queue stood at 1.45 million ETH on Tuesday, more than four times the amount waiting to enter staking.",
-     "points": [],
-     "why": null,
-     "source": "The Block",
-     "url": "https://www.theblock.co/news/defi/2026-12-15-ethereum-staking-queues-tilt-more-than-4-to-1-toward-exits-after-market-selloff-455432",
-     "date": "2026-12-15T12:03:00.000Z",
-     "image": null,
-     "readable": false,
-     "trusted": true,
-     "coverage": 2
-    },
-    {
-     "rank": 3,
      "title": "RedStone, Securitize test post-quantum signatures for data from BlackRock's BUIDL and other tokenized funds on Ethereum",
      "summary": "RedStone is testing post-quantum signatures for tokenized fund data on Ethereum, including BlackRock's BUIDL.",
      "points": [],
@@ -387,7 +373,7 @@
      "coverage": 2
     },
     {
-     "rank": 4,
+     "rank": 3,
      "title": "Zama expands beyond Ethereum with confidential tokens on BNB Chain, targets 2027 mainnet launch",
      "summary": "Zama launched its confidentiality protocol on BNB Smart Chain testnet ahead of a planned mainnet rollout in 2027.",
      "points": [],
@@ -401,7 +387,7 @@
      "coverage": 2
     },
     {
-     "rank": 5,
+     "rank": 4,
      "title": "Vitalik Buterin proposes 160-bit security target for Ethereum to make network AI-proof",
      "summary": "Buterin noted that upgrading beyond a 160-bit width would be 'overkill' that would require the network to change its address format.",
      "points": [],
@@ -409,6 +395,20 @@
      "source": "The Block",
      "url": "https://www.theblock.co/news/web3/2026-12-15-vitalik-buterin-proposes-160-bit-security-ethereum-455403",
      "date": "2026-12-15T07:20:00.000Z",
+     "image": null,
+     "readable": false,
+     "trusted": true,
+     "coverage": 2
+    },
+    {
+     "rank": 5,
+     "title": "Ethereum staking queues tilt more than 4 to 1 toward exits after market selloff",
+     "summary": "Ethereum's staking exit queue stood at 1.45 million ETH on Tuesday, more than four times the amount waiting to enter staking.",
+     "points": [],
+     "why": null,
+     "source": "The Block",
+     "url": "https://www.theblock.co/news/defi/2026-12-15-ethereum-staking-queues-tilt-more-than-4-to-1-toward-exits-after-market-selloff-455432",
+     "date": "2026-12-15T12:03:00.000Z",
      "image": null,
      "readable": false,
      "trusted": true,
