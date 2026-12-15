@@ -1,24 +1,24 @@
 {
- "generatedAt": "2026-12-15T17:12:15.661Z",
+ "generatedAt": "2026-12-15T17:14:01.287Z",
  "date": "2026-12-15",
  "aiSummaries": false,
- "ntfyTopic": null,
+ "ntfyTopic": "morning-brief-10ea69980b6f",
  "market": {
   "eth": {
-   "usd": 1385.7,
-   "eur": 1287.16,
-   "change24h": -4.060945856657859,
-   "change7d": -3.0015729043653785
+   "usd": 1386.59,
+   "eur": 1287.99,
+   "change24h": -4.060894130732041,
+   "change7d": -2.939273272327345
   },
   "brent": {
    "name": "Brent",
-   "usd": 81.59,
-   "change24h": -3.7626784916584164
+   "usd": 81.6,
+   "change24h": -3.750883256763423
   },
   "wti": {
    "name": "WTI",
-   "usd": 75.85,
-   "change24h": -2.154278528617275
+   "usd": 75.89,
+   "change24h": -2.102678939179491
   }
  },
  "sections": [
@@ -188,20 +188,6 @@
    "stories": [
     {
      "rank": 1,
-     "title": "'A concrete decision is needed' from Latvia on Rail Baltica",
-     "summary": null,
-     "points": [],
-     "why": null,
-     "source": "Latvian Public Media",
-     "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxPTnlFQzVrYVNmTjNacHdPVkRPZEpYWW5DWEZoa3lOdXFqeTRSNnlhMlBRT1p0bTFyVE84ajFlTGMyVklYNWhWSkF3cVBiUlNLOTBpVDd1VjdDSHdmNmtEQVRnZlNLRGE5azY3VC0zTVVmRVZmRmU1T2kwVkR3VzZtbndETXRqcEoxNHE1ay1HZk1xVkpFZjJkU0o1LXI3dHA1M1RrNHlTTlI2TTBkVndLb0VldmRFTVl3d2pkcEQ1T3FQdw?oc=5",
-     "date": "2026-12-15T08:35:23.000Z",
-     "image": null,
-     "readable": false,
-     "trusted": true,
-     "coverage": 1
-    },
-    {
-     "rank": 2,
      "title": "Vilcieni vēl nekursē, bet gaismas deg un monitori darbojas. Kāpēc “Rail Baltica” stacijā jau tērē elektrību?",
      "summary": null,
      "points": [],
@@ -215,7 +201,7 @@
      "coverage": 2
     },
     {
-     "rank": 3,
+     "rank": 2,
      "title": "Five Latvian companies investigated in fuel fraud case",
      "summary": "In early December, a large-scale raid took place in four countries, including Latvia, as part of an investigation by the European Public Prosecutor’s Office into…",
      "points": [],
@@ -229,7 +215,7 @@
      "coverage": 1
     },
     {
-     "rank": 4,
+     "rank": 3,
      "title": "Stick, twist or fold? Latvia seeks Rail Baltica savings",
      "summary": null,
      "points": [],
@@ -243,7 +229,7 @@
      "coverage": 1
     },
     {
-     "rank": 5,
+     "rank": 4,
      "title": "Baltic states announce joint train procurement",
      "summary": null,
      "points": [],
@@ -257,21 +243,7 @@
      "coverage": 1
     },
     {
-     "rank": 6,
-     "title": "Rail Baltica project signs 353 million euro grant agreement",
-     "summary": null,
-     "points": [],
-     "why": null,
-     "source": "Latvian Public Media",
-     "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxORjRwcm9HVXVaWklmanJhMXJta1JzTVVHTnA5VkFWVEw1Q3o4YjhJOGxkWmJUX2Z3S0owREgxSml3S2xpUXlWTU5uT0xXNFp4VW9pQ19DREpic0w4NHR1YzZnYWlNNWNTdENWcTZlVDZYdGIzWjRFZk54R01xRG4xQzhRWVA4WjhQNUU0b1pXel9VYkh5eHBKWkRpZDdiR1c5dHB1cVplVUNmSENTRDUzX3pB?oc=5",
-     "date": "2026-12-14T02:31:23.000Z",
-     "image": null,
-     "readable": false,
-     "trusted": true,
-     "coverage": 1
-    },
-    {
-     "rank": 7,
+     "rank": 5,
      "title": "Rail Baltica survey says people feel increasingly uninformed about project",
      "summary": null,
      "points": [],
@@ -285,7 +257,7 @@
      "coverage": 1
     },
     {
-     "rank": 8,
+     "rank": 6,
      "title": "Court upholds prison sentence in EUR 2 million bribery case",
      "summary": null,
      "points": [],
@@ -299,7 +271,7 @@
      "coverage": 1
     },
     {
-     "rank": 9,
+     "rank": 7,
      "title": "MK atbalsta “Rail Baltica” finansēšanas līguma grozījumus: pamattrases būvniecība turpināsies, nezaudējot neapgūto finansējumu",
      "summary": null,
      "points": [],
@@ -313,7 +285,7 @@
      "coverage": 1
     },
     {
-     "rank": 10,
+     "rank": 8,
      "title": "Gaidīt naudu no Briseles nav Rail Baltica finansēšanas stratēģija",
      "summary": null,
      "points": [],
@@ -321,6 +293,34 @@
      "source": "Dienas Bizness",
      "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxOSFRNUXp3a3RtYTdZWTFDRC1vdE5yMmNXWjF5WWVTcWE4eVVsQnFwMF9qbm5fX29XNnE1NjlJRHFJWVQyVkJ3SU9rb1BDT1N1RmJYMTd3UndGaUlPMHo5VjdSZWFLaU83QjFyektZZnlUVXVQZzNtVDh6bHZXRm8tUy1Cb0tzSjJNUGhMTnN3?oc=5",
      "date": "2026-12-15T12:11:25.000Z",
+     "image": null,
+     "readable": false,
+     "trusted": true,
+     "coverage": 1
+    },
+    {
+     "rank": 9,
+     "title": "Igaunijā \"Rail Baltica\" projektā noslēgts 40 miljonu eiro balasta piegādes līgums",
+     "summary": null,
+     "points": [],
+     "why": null,
+     "source": "TVNET",
+     "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxNemliWVRsS3dJZ1djcFE2d1N1S3NZUktLWkI1UF9aY0F4eXdNTlRNN1pnYkN5ZDhIdGlsc05fbVNGODNWVDJPTC1IeUtyYkhCNXUzNFQ1YnpCQ280Y3hJeklnaVBhdjllYWVRdFFZNG9qM2RFd1hTWkRwTkUyRlliWXMxUmQ4QXgyMU9UUW5RbHFGNmQ1VEsyVzIycWVENDNvMjZiLWdoVkVIbHJO?oc=5",
+     "date": "2026-12-15T13:47:36.000Z",
+     "image": null,
+     "readable": false,
+     "trusted": true,
+     "coverage": 1
+    },
+    {
+     "rank": 10,
+     "title": "100 000 eiro par labvēlīgu spriedumu? KNAB izmeklē bijušās ierēdnes Martinsones lomu iespējamās korupcijas lietā",
+     "summary": null,
+     "points": [],
+     "why": null,
+     "source": "LSM",
+     "url": "https://news.google.com/rss/articles/CBMigAJBVV95cUxQU05WX3I0Rnplay16alp3N0tSZENUeVFWVW85R0U1VU5kaFVuaFFjRWZ1bWVfbzhMa0QzbWJndG5udnVtdW94ZElyQUZmVlZ1ZERKRlJsODEzMW9NUmR0V3FEUTcyZ0V5N2E3b0d6dDh4Sm1YSTV0RXVUOWg2Y21aWlZjMEV6cFVuWEUwZmhwY2c2am9YdWNua3BrWHpTYjV5Wk1fYWVFNTdkYmVBNTVwVUxWYWI0a0NTdmpnWUVUUDl3akdJQ3pMdzB1NDNzRFFuNVdySU1pbmlaRHFuWENmZndEa2lJVzlKSVdZWHpIczAwSVlpamZkb19GbEtaMV8t?oc=5",
+     "date": "2026-12-13T19:48:31.000Z",
      "image": null,
      "readable": false,
      "trusted": true,
@@ -346,47 +346,61 @@
     {
      "rank": 1,
      "title": "Chainlink brings real-time NYSE stock and ETF data to 70+ blockchains",
-     "summary": "Chainlink has made real-time NYSE quotes and trading data available across more than 70 blockchains through its DataLink service, covering U.S. equities and ETFs.",
+     "summary": "Chainlink's DataLink now delivers real-time NYSE quotes and trade data to 70+ blockchains to help price tokenized stocks and ETFs and value collateral.",
      "points": [],
      "why": null,
      "source": "The Block",
      "url": "https://www.theblock.co/news/markets/2026-12-15-chainlink-nyse-market-data-datalink-70-blockchains-455390",
      "date": "2026-12-15T13:31:00.000Z",
-     "image": "https://www.tbstat.com/cdn-cgi/image/width=1600,height=900,fit=cover,format=jpeg,quality=80/wp/uploads/2026/12/nyse-scaled-e1797310558223.jpg",
-     "readable": true,
+     "image": null,
+     "readable": false,
      "trusted": true,
      "coverage": 3
     },
     {
      "rank": 2,
-     "title": "RedStone, Securitize test post-quantum signatures for data from BlackRock's BUIDL and other tokenized funds on Ethereum",
-     "summary": "The initial rollout on Ethereum's Sepolia testnet also covers tokenized funds from Apollo, Hamilton Lane, and Neuberger.",
+     "title": "Ethereum staking queues tilt more than 4 to 1 toward exits after market selloff",
+     "summary": "Ethereum's staking exit queue stood at 1.45 million ETH on Tuesday, more than four times the amount waiting to enter staking.",
      "points": [],
      "why": null,
      "source": "The Block",
-     "url": "https://www.theblock.co/news/defi/2026-12-15-redstone-securitize-test-post-quantum-signatures-for-data-from-blackrocks-buidl-and-other-tokenized-funds-on-ethereum-455426",
-     "date": "2026-12-15T13:35:00.000Z",
-     "image": "https://www.tbstat.com/cdn-cgi/image/width=1600,height=900,fit=cover,format=jpeg,quality=80/wp/uploads/2026/12/GettyImages-2247056224-e1797332932881.jpg",
-     "readable": true,
+     "url": "https://www.theblock.co/news/defi/2026-12-15-ethereum-staking-queues-tilt-more-than-4-to-1-toward-exits-after-market-selloff-455432",
+     "date": "2026-12-15T12:03:00.000Z",
+     "image": null,
+     "readable": false,
      "trusted": true,
      "coverage": 2
     },
     {
      "rank": 3,
-     "title": "Zama expands beyond Ethereum with confidential tokens on BNB Chain, targets 2027 mainnet launch",
-     "summary": "Zama will initially focus on stablecoin payments and treasury flows on BNB Smart Chain, with a mainnet launch planned for 2027.",
+     "title": "RedStone, Securitize test post-quantum signatures for data from BlackRock's BUIDL and other tokenized funds on Ethereum",
+     "summary": "RedStone is testing post-quantum signatures for tokenized fund data on Ethereum, including BlackRock's BUIDL.",
      "points": [],
      "why": null,
      "source": "The Block",
-     "url": "https://www.theblock.co/news/ecosystems/2026-12-15-zama-expands-beyond-ethereum-with-confidential-tokens-bnb-chain-targets-2027-mainnet-launch-455300",
-     "date": "2026-12-15T11:05:00.000Z",
-     "image": "https://www.tbstat.com/cdn-cgi/image/width=1600,height=900,fit=cover,format=jpeg,quality=80/wp/uploads/2026/12/GettyImages-2122332814.jpg",
-     "readable": true,
+     "url": "https://www.theblock.co/news/defi/2026-12-15-redstone-securitize-test-post-quantum-signatures-for-data-from-blackrocks-buidl-and-other-tokenized-funds-on-ethereum-455426",
+     "date": "2026-12-15T13:35:00.000Z",
+     "image": null,
+     "readable": false,
      "trusted": true,
      "coverage": 2
     },
     {
      "rank": 4,
+     "title": "Zama expands beyond Ethereum with confidential tokens on BNB Chain, targets 2027 mainnet launch",
+     "summary": "Zama launched its confidentiality protocol on BNB Smart Chain testnet ahead of a planned mainnet rollout in 2027.",
+     "points": [],
+     "why": null,
+     "source": "The Block",
+     "url": "https://www.theblock.co/news/ecosystems/2026-12-15-zama-expands-beyond-ethereum-with-confidential-tokens-bnb-chain-targets-2027-mainnet-launch-455300",
+     "date": "2026-12-15T11:05:00.000Z",
+     "image": null,
+     "readable": false,
+     "trusted": true,
+     "coverage": 2
+    },
+    {
+     "rank": 5,
      "title": "Vitalik Buterin proposes 160-bit security target for Ethereum to make network AI-proof",
      "summary": "Buterin noted that upgrading beyond a 160-bit width would be 'overkill' that would require the network to change its address format.",
      "points": [],
@@ -394,22 +408,8 @@
      "source": "The Block",
      "url": "https://www.theblock.co/news/web3/2026-12-15-vitalik-buterin-proposes-160-bit-security-ethereum-455403",
      "date": "2026-12-15T07:20:00.000Z",
-     "image": "https://www.tbstat.com/cdn-cgi/image/width=1600,height=900,fit=cover,format=jpeg,quality=80/wp/uploads/2026/12/getty-buterin-scaled-e1797318205728.jpg",
-     "readable": true,
-     "trusted": true,
-     "coverage": 2
-    },
-    {
-     "rank": 5,
-     "title": "Ethereum staking queues tilt more than 4 to 1 toward exits after market selloff",
-     "summary": "Ethereum validators face a 26-day wait to exit staking as the gap between pending exits and deposits widens to 1.1 million ETH.",
-     "points": [],
-     "why": null,
-     "source": "The Block",
-     "url": "https://www.theblock.co/news/defi/2026-12-15-ethereum-staking-queues-tilt-more-than-4-to-1-toward-exits-after-market-selloff-455432",
-     "date": "2026-12-15T12:03:00.000Z",
-     "image": "https://www.tbstat.com/cdn-cgi/image/width=1600,height=900,fit=cover,format=jpeg,quality=80/wp/uploads/2026/12/GettyImages-1238606977-scaled.jpg",
-     "readable": true,
+     "image": null,
+     "readable": false,
      "trusted": true,
      "coverage": 2
     },
