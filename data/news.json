@@ -1,25 +1,25 @@
 {
- "generatedAt": "2026-12-15T17:18:02.642Z",
+ "generatedAt": "2026-12-15T17:19:05.893Z",
  "date": "2026-12-15",
  "aiSummaries": false,
  "aiProvider": "github",
  "ntfyTopic": "morning-brief-10ea69980b6f",
  "market": {
   "eth": {
-   "usd": 1387.03,
-   "eur": 1288.26,
-   "change24h": -3.8917464166715745,
-   "change7d": -2.9084734542411184
+   "usd": 1386.27,
+   "eur": 1287.55,
+   "change24h": -3.8595096896987258,
+   "change7d": -2.961673140026412
   },
   "brent": {
    "name": "Brent",
-   "usd": 81.54,
-   "change24h": -3.821654666133435
+   "usd": 81.57,
+   "change24h": -3.786268961448438
   },
   "wti": {
    "name": "WTI",
-   "usd": 75.78,
-   "change24h": -2.244577810133374
+   "usd": 75.79,
+   "change24h": -2.2316779127739235
   }
  },
  "sections": [
@@ -245,20 +245,6 @@
     },
     {
      "rank": 5,
-     "title": "Telia: It is \"high time\" for Latvia to decide about LMT and Tet",
-     "summary": "Following government discussions behind closed doors about the future of Latvian telecoms company LMT on December 15th, there is still no clarity regarding what will…",
-     "points": [],
-     "why": null,
-     "source": "Latvian Public Media",
-     "url": "https://eng.lsm.lv/article/economy/business/15.12.2026-telia-it-is-high-time-for-latvia-to-decide-about-lmt-and-tet.a676295/?utm_source=rss&utm_campaign=rss&utm_medium=links",
-     "date": "2026-12-15T14:49:06.000Z",
-     "image": "https://static.lsm.lv/media/2026/12/large/1/uulo.jpg",
-     "readable": true,
-     "trusted": true,
-     "coverage": 2
-    },
-    {
-     "rank": 6,
      "title": "Snowy roads across Latvia",
      "summary": "On Tuesday, December 15, snow and ice make driving conditions difficult across Latvia, said Latvian State Roads (LVC).",
      "points": [],
@@ -267,6 +253,20 @@
      "url": "https://eng.lsm.lv/article/economy/transport/15.12.2026-snowy-roads-across-latvia.a676180/?utm_source=rss&utm_campaign=rss&utm_medium=links",
      "date": "2026-12-15T05:49:55.000Z",
      "image": "https://static.lsm.lv/media/2026/12/large/1/uuez.png",
+     "readable": true,
+     "trusted": true,
+     "coverage": 2
+    },
+    {
+     "rank": 6,
+     "title": "Telia: It is \"high time\" for Latvia to decide about LMT and Tet",
+     "summary": "Following government discussions behind closed doors about the future of Latvian telecoms company LMT on December 15th, there is still no clarity regarding what will…",
+     "points": [],
+     "why": null,
+     "source": "Latvian Public Media",
+     "url": "https://eng.lsm.lv/article/economy/business/15.12.2026-telia-it-is-high-time-for-latvia-to-decide-about-lmt-and-tet.a676295/?utm_source=rss&utm_campaign=rss&utm_medium=links",
+     "date": "2026-12-15T14:49:06.000Z",
+     "image": "https://static.lsm.lv/media/2026/12/large/1/uulo.jpg",
      "readable": true,
      "trusted": true,
      "coverage": 2
