@@ -1,24 +1,25 @@
 {
- "generatedAt": "2026-12-15T17:14:01.287Z",
+ "generatedAt": "2026-12-15T17:16:15.976Z",
  "date": "2026-12-15",
  "aiSummaries": false,
- "ntfyTopic": "morning-brief-10ea69980b6f",
+ "aiProvider": null,
+ "ntfyTopic": null,
  "market": {
   "eth": {
-   "usd": 1386.59,
-   "eur": 1287.99,
-   "change24h": -4.060894130732041,
-   "change7d": -2.939273272327345
+   "usd": 1387.58,
+   "eur": 1288.9,
+   "change24h": -3.960860842371208,
+   "change7d": -2.869973681633343
   },
   "brent": {
    "name": "Brent",
-   "usd": 81.6,
-   "change24h": -3.750883256763423
+   "usd": 81.62,
+   "change24h": -3.727292786973402
   },
   "wti": {
    "name": "WTI",
-   "usd": 75.89,
-   "change24h": -2.102678939179491
+   "usd": 75.84,
+   "change24h": -2.167178425976707
   }
  },
  "sections": [
@@ -74,13 +75,13 @@
     {
      "rank": 4,
      "title": "USA to Take Bigger Slice of Crude Oil Output Pie in 2026",
-     "summary": "U.S. crude oil production is expected to make up almost 20 percent of global crude oil output in 2026, the U.S. Energy Information Administration outlined…",
+     "summary": "Last month's oil price was down roughly $30 from the October average, analysis by the S&P Global Energy Crude Oil Markets team highlighted.",
      "points": [],
      "why": null,
      "source": "Rigzone",
      "url": "https://www.rigzone.com/news/usa_to_take_bigger_slice_of_crude_oil_output_pie_in_2026-15-dec-2026-185320-article/?rss=true",
      "date": "2026-12-15T15:29:00.000Z",
-     "image": "https://images.rigzone.com/images/news/articles/USA-to-Take-Bigger-Slice-of-Crude-Oil-Output-Pie-in-2026-185320-1200x628.png",
+     "image": "https://images.rigzone.com/images/news/articles/November-Sees-Biggest-Ever-Monthly-Oil-Price-Drop-185315-1200x628.png",
      "readable": true,
      "trusted": true,
      "coverage": 2
@@ -188,20 +189,6 @@
    "stories": [
     {
      "rank": 1,
-     "title": "Vilcieni vēl nekursē, bet gaismas deg un monitori darbojas. Kāpēc “Rail Baltica” stacijā jau tērē elektrību?",
-     "summary": null,
-     "points": [],
-     "why": null,
-     "source": "LA.LV",
-     "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxNOHhod3E1enloZENnSjNnbHd1c1N3NnFOWXV3UVlaYXAyYmpSVElreC16Wlltb0NqTzJYTks0ZHpGeWNBSWNyamZ2RTY4RXUxWXpfUlRoR29WbUllMWhWYkEyWXA5dWpxMkpjQzVzSlFNZXMwM0xtX0M2TkRpM2JWNlFDOTIwNjRRTFZBRFlaMUtMNjFpbjd2enBNYUx1b1U5OXFMZ3hNNkNlS0E4a0ZuUzl5YzlNWTNPcU1zODl3?oc=5",
-     "date": "2026-12-15T04:07:27.000Z",
-     "image": null,
-     "readable": false,
-     "trusted": true,
-     "coverage": 2
-    },
-    {
-     "rank": 2,
      "title": "Five Latvian companies investigated in fuel fraud case",
      "summary": "In early December, a large-scale raid took place in four countries, including Latvia, as part of an investigation by the European Public Prosecutor’s Office into…",
      "points": [],
@@ -215,7 +202,7 @@
      "coverage": 1
     },
     {
-     "rank": 3,
+     "rank": 2,
      "title": "Stick, twist or fold? Latvia seeks Rail Baltica savings",
      "summary": null,
      "points": [],
@@ -229,7 +216,7 @@
      "coverage": 1
     },
     {
-     "rank": 4,
+     "rank": 3,
      "title": "Baltic states announce joint train procurement",
      "summary": null,
      "points": [],
@@ -243,7 +230,7 @@
      "coverage": 1
     },
     {
-     "rank": 5,
+     "rank": 4,
      "title": "Rail Baltica survey says people feel increasingly uninformed about project",
      "summary": null,
      "points": [],
@@ -257,7 +244,7 @@
      "coverage": 1
     },
     {
-     "rank": 6,
+     "rank": 5,
      "title": "Court upholds prison sentence in EUR 2 million bribery case",
      "summary": null,
      "points": [],
@@ -271,28 +258,70 @@
      "coverage": 1
     },
     {
-     "rank": 7,
-     "title": "MK atbalsta “Rail Baltica” finansēšanas līguma grozījumus: pamattrases būvniecība turpināsies, nezaudējot neapgūto finansējumu",
+     "rank": 6,
+     "title": "100 000 eiro par labvēlīgu spriedumu? KNAB izmeklē bijušās ierēdnes Martinsones lomu iespējamās korupcijas lietā",
      "summary": null,
      "points": [],
      "why": null,
-     "source": "LV portāls",
-     "url": "https://news.google.com/rss/articles/CBMi_gFBVV95cUxQY0ZzdVFiNFE4S0wzSkM2NXZzOHk5MS15eUh4LThNX1BKWEctay1WTW5mVWJIY25aVTQ4dy11UG1ZaVpvZUxGU0NhY0dpS3Uyd0dwdXJ1NzZfX2xUVTlod2F4OHk1b2ZEZkJzcFNjQzdfcUpYeDFGWmJLRXpJZ21CSUFXcUJ6Rlhac2RkclhKaWhNejVuYVNlRlM1cUZWU2FVYm05M0dIcXdIeVZ1TUttdVBteEVjREJxQ01FMExQcUs3RThfeERDUXB5RWI0clZKWjMzWDViZDdGWFdGZ3JRWS1vcUdCM3pfeDZyUEUwNkpSY3lmTnBtSHNiSDFSUQ?oc=5",
-     "date": "2026-12-15T14:21:14.000Z",
+     "source": "LSM",
+     "url": "https://news.google.com/rss/articles/CBMigAJBVV95cUxQU05WX3I0Rnplay16alp3N0tSZENUeVFWVW85R0U1VU5kaFVuaFFjRWZ1bWVfbzhMa0QzbWJndG5udnVtdW94ZElyQUZmVlZ1ZERKRlJsODEzMW9NUmR0V3FEUTcyZ0V5N2E3b0d6dDh4Sm1YSTV0RXVUOWg2Y21aWlZjMEV6cFVuWEUwZmhwY2c2am9YdWNua3BrWHpTYjV5Wk1fYWVFNTdkYmVBNTVwVUxWYWI0a0NTdmpnWUVUUDl3akdJQ3pMdzB1NDNzRFFuNVdySU1pbmlaRHFuWENmZndEa2lJVzlKSVdZWHpIczAwSVlpamZkb19GbEtaMV8t?oc=5",
+     "date": "2026-12-13T19:48:31.000Z",
      "image": null,
      "readable": false,
      "trusted": true,
      "coverage": 1
     },
     {
+     "rank": 7,
+     "title": "Verston Group raises EUR 14.3 million for international expansion and broadens its shareholder base - The Baltic Times",
+     "summary": "Verston Group OÜ, the parent company of Verston Eesti, Estonia's largest infrastructure construction company, is broadening its...",
+     "points": [],
+     "why": null,
+     "source": "The Baltic Times",
+     "url": "https://www.baltictimes.com/verston_group_raises_eur_14_3_million_for_international_expansion_and_broadens_its_shareholder_base/",
+     "date": null,
+     "image": null,
+     "readable": true,
+     "trusted": true,
+     "coverage": 1
+    },
+    {
      "rank": 8,
-     "title": "Gaidīt naudu no Briseles nav Rail Baltica finansēšanas stratēģija",
+     "title": "Warning: Scammers making fraudulent calls posing as mobile operators - The Baltic Times",
+     "summary": "TALLINN - Over the past two months, the Police and Border Guard Board (PPA) has registered approximately 230 cases of scam calls where the calle...",
+     "points": [],
+     "why": null,
+     "source": "The Baltic Times",
+     "url": "https://www.baltictimes.com/warning__scammers_making_fraudulent_calls_posing_as_mobile_operators/",
+     "date": null,
+     "image": null,
+     "readable": true,
+     "trusted": true,
+     "coverage": 1
+    },
+    {
+     "rank": 9,
+     "title": "VIDEO KNAB izmeklē iespējamu 100 000 eiro kukuļa piedāvājumu par labvēlīgu tiesas spriedumu",
      "summary": null,
      "points": [],
      "why": null,
-     "source": "Dienas Bizness",
-     "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxOSFRNUXp3a3RtYTdZWTFDRC1vdE5yMmNXWjF5WWVTcWE4eVVsQnFwMF9qbm5fX29XNnE1NjlJRHFJWVQyVkJ3SU9rb1BDT1N1RmJYMTd3UndGaUlPMHo5VjdSZWFLaU83QjFyektZZnlUVXVQZzNtVDh6bHZXRm8tUy1Cb0tzSjJNUGhMTnN3?oc=5",
-     "date": "2026-12-15T12:11:25.000Z",
+     "source": "TVNET",
+     "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxOeE5qNEJCZ2R5aERvek9XZHk4bFJWc0h2MVpnNFhyS3UzV19RczlJd2JEbnpBLXVVZGZjWjB1UndHRjdibDFyZTNQQzVZOHBvenFacGd1NFM4ZHJxZUttVk1pZURWb3pZNWlHSkEzeHNwT0ZoTlpiTE5qaXViVGpWWDdjNTNLWHJFbzBSc3VxY053N2NvZS1oZHg4cmpLR3Q2M253Mm9jeU9QRU80SFdtbUZza1dkSE52MnNDYQ?oc=5",
+     "date": "2026-12-13T18:55:01.000Z",
+     "image": null,
+     "readable": false,
+     "trusted": true,
+     "coverage": 1
+    },
+    {
+     "rank": 10,
+     "title": "Par 50 miljonu eiro izkrāpšanas mēģinājumu trim personām piespriež 195 000 eiro naudas sodu",
+     "summary": null,
+     "points": [],
+     "why": null,
+     "source": "DELFI",
+     "url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxNMEJzZHJab2ZlQlctT1YxUGJwSGdlUm1Vd2ZVUkxFMERqNXhweWFUMkljeVNmM0pHZUNOei1FS2JIbmZmOE1UN2Z3LTM1Qm94c0lPRVN1N1RJQnA1NGpKQjdxWGZRRS1wSkpHYzlobnpwWGtUbkswamZncGxsT0N6N0NfUlVac0t4YVFaaTJFRWJQM1ZqenFpUmdCNlVVenFpNl9JYlhkX09QaUZwVGVOM3FVMThjdE9XTmQ0UUk1QWY4RDZHSWNVLTRDU0JxNERU?oc=5",
+     "date": "2026-12-14T01:31:21.000Z",
      "image": null,
      "readable": false,
      "trusted": true,
@@ -355,49 +384,49 @@
      "image": null,
      "readable": false,
      "trusted": true,
-     "coverage": 3
-    },
-    {
-     "rank": 2,
-     "title": "Ethereum staking queues tilt more than 4 to 1 toward exits after market selloff",
-     "summary": "Ethereum's staking exit queue stood at 1.45 million ETH on Tuesday, more than four times the amount waiting to enter staking.",
-     "points": [],
-     "why": null,
-     "source": "The Block",
-     "url": "https://www.theblock.co/news/defi/2026-12-15-ethereum-staking-queues-tilt-more-than-4-to-1-toward-exits-after-market-selloff-455432",
-     "date": "2026-12-15T12:03:00.000Z",
-     "image": null,
-     "readable": false,
-     "trusted": true,
      "coverage": 2
     },
     {
-     "rank": 3,
-     "title": "RedStone, Securitize test post-quantum signatures for data from BlackRock's BUIDL and other tokenized funds on Ethereum",
-     "summary": "RedStone is testing post-quantum signatures for tokenized fund data on Ethereum, including BlackRock's BUIDL.",
+     "rank": 2,
+     "title": "RedStone, Securitize test post-quantum signatures for data from BlackRock’s BUIDL and other tokenized funds on Ethereum",
+     "summary": "The initial rollout on Ethereum's Sepolia testnet also covers tokenized funds from Apollo, Hamilton Lane, and Neuberger.",
      "points": [],
      "why": null,
      "source": "The Block",
      "url": "https://www.theblock.co/news/defi/2026-12-15-redstone-securitize-test-post-quantum-signatures-for-data-from-blackrocks-buidl-and-other-tokenized-funds-on-ethereum-455426",
-     "date": "2026-12-15T13:35:00.000Z",
-     "image": null,
-     "readable": false,
+     "date": "2026-12-15T13:35:02.000Z",
+     "image": "https://www.tbstat.com/cdn-cgi/image/width=1600,height=900,fit=cover,format=jpeg,quality=80/wp/uploads/2026/12/GettyImages-2247056224-e1797332932881.jpg",
+     "readable": true,
      "trusted": true,
-     "coverage": 2
+     "coverage": 1
+    },
+    {
+     "rank": 3,
+     "title": "Ethereum staking queues tilt more than 4 to 1 toward exits after market selloff",
+     "summary": "Ethereum validators face a 26-day wait to exit staking as the gap between pending exits and deposits widens to 1.1 million ETH.",
+     "points": [],
+     "why": null,
+     "source": "The Block",
+     "url": "https://www.theblock.co/news/defi/2026-12-15-ethereum-staking-queues-tilt-more-than-4-to-1-toward-exits-after-market-selloff-455432",
+     "date": "2026-12-15T12:03:46.000Z",
+     "image": "https://www.tbstat.com/cdn-cgi/image/width=1600,height=900,fit=cover,format=jpeg,quality=80/wp/uploads/2026/12/GettyImages-1238606977-scaled.jpg",
+     "readable": true,
+     "trusted": true,
+     "coverage": 1
     },
     {
      "rank": 4,
      "title": "Zama expands beyond Ethereum with confidential tokens on BNB Chain, targets 2027 mainnet launch",
-     "summary": "Zama launched its confidentiality protocol on BNB Smart Chain testnet ahead of a planned mainnet rollout in 2027.",
+     "summary": "Zama will initially focus on stablecoin payments and treasury flows on BNB Smart Chain, with a mainnet launch planned for 2027.",
      "points": [],
      "why": null,
      "source": "The Block",
      "url": "https://www.theblock.co/news/ecosystems/2026-12-15-zama-expands-beyond-ethereum-with-confidential-tokens-bnb-chain-targets-2027-mainnet-launch-455300",
-     "date": "2026-12-15T11:05:00.000Z",
-     "image": null,
-     "readable": false,
+     "date": "2026-12-15T11:05:02.000Z",
+     "image": "https://www.tbstat.com/cdn-cgi/image/width=1600,height=900,fit=cover,format=jpeg,quality=80/wp/uploads/2026/12/GettyImages-2122332814.jpg",
+     "readable": true,
      "trusted": true,
-     "coverage": 2
+     "coverage": 1
     },
     {
      "rank": 5,
@@ -407,11 +436,11 @@
      "why": null,
      "source": "The Block",
      "url": "https://www.theblock.co/news/web3/2026-12-15-vitalik-buterin-proposes-160-bit-security-ethereum-455403",
-     "date": "2026-12-15T07:20:00.000Z",
-     "image": null,
-     "readable": false,
+     "date": "2026-12-15T07:20:59.000Z",
+     "image": "https://www.tbstat.com/cdn-cgi/image/width=1600,height=900,fit=cover,format=jpeg,quality=80/wp/uploads/2026/12/getty-buterin-scaled-e1797318205728.jpg",
+     "readable": true,
      "trusted": true,
-     "coverage": 2
+     "coverage": 1
     },
     {
      "rank": 6,
@@ -425,45 +454,45 @@
      "image": null,
      "readable": false,
      "trusted": true,
-     "coverage": 2
+     "coverage": 1
     },
     {
      "rank": 7,
-     "title": "Vitalik Buterin Says Ethereum Should Move to 160-Bit Security as AI Threat Looms",
-     "summary": "Ethereum's co-founder said 128-bit security may not be future-proof as AI advances, and the network should eventually upgrade.",
+     "title": "European shares retreat, US futures attempt rebound ahead of inflation data",
+     "summary": null,
      "points": [],
      "why": null,
-     "source": "Decrypt",
-     "url": "https://decrypt.co/385131/vitalik-buterin-says-ethereum-should-move-to-160-bit-security-as-ai-threat-looms",
-     "date": "2026-12-15T11:50:46.000Z",
-     "image": "https://cdn.decrypt.co/resize/1024/height/512/wp-content/uploads/2025/05/Ethereum-Vitalik-Buterin-decrypt-style-decrypt-source-01-gID_7.png",
-     "readable": true,
+     "source": "Reuters",
+     "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxQWnVEZ2YwcUxkRXYyYks4U09MWFNxMnhObWtHSk9rNUtlLU5lbjFJRVdYSTcyMkpOOG1pX1hFYXlHekhNeXZFQ3UxMG80akNFRWFSMTNTZ3AtdDhLNUpBaVFMZF8xM1h3dGxsQi04aE1SU0ozQjhlT1hyRzlGcGN1UnlRSQ?oc=5",
+     "date": "2026-12-15T14:15:37.000Z",
+     "image": null,
+     "readable": false,
      "trusted": true,
-     "coverage": 2
+     "coverage": 1
     },
     {
      "rank": 8,
-     "title": "Bitmine Is One Weekly Buy Away From Ending Its Ethereum Streak",
-     "summary": "Tom Lee's Bitmine has bought Ethereum every week for a year and a half. That streak is now almost out of room to run.",
+     "title": "Gold pares gains as inflation fears keep Fed hike bets alive",
+     "summary": null,
      "points": [],
      "why": null,
-     "source": "Decrypt",
-     "url": "https://decrypt.co/385093/bitmine-one-weekly-buy-away-from-ending-steak",
-     "date": "2026-12-14T19:36:04.000Z",
-     "image": "https://cdn.decrypt.co/resize/1024/height/512/wp-content/uploads/2026/10/tom-lee-decrypt-style-04-gID_7.jpg",
-     "readable": true,
+     "source": "Reuters",
+     "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxQdjlDZGVwQXNYcTZPSVZkSldjRnhHclgtQ3FJOWJTTjdkUndZU1NDdUZ3SUxkUXNmUnREM0VlWjU5M1ctV3lRWDRtcldLMm5PSmVCVnhETTItZlFBTGx0b3ByYzU1WHRzZldCRlhva2tlMUZyRFh0QktjaWwtY0dSS1Jmdm9VclFnWE13Nm1uRDNaUnFh?oc=5",
+     "date": "2026-12-15T14:29:39.000Z",
+     "image": null,
+     "readable": false,
      "trusted": true,
-     "coverage": 2
+     "coverage": 1
     },
     {
      "rank": 9,
-     "title": "Coinbase fast-tracks post-quantum vault upgrade, cryptography chief says it's 'all hands on deck'",
+     "title": "OCC opens stablecoin license window ahead of GENIUS Act, setting up holiday crunch for issuers",
      "summary": null,
      "points": [],
      "why": null,
      "source": "The Block",
-     "url": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxNU00zUEdCdUQwMEttTktyeHVKdEg3Y2FSQUIzcWxQX21jdnNYeWx3WlpRZ2h2YzJHWWFiY0V0ZlJKVVpCWWZDVEhvWEV6WlpEcUlxUE1SX2VWR0NfNXJsRFQtb2dpcUZpcjlMX3FNeGlNQXF5Z2tUaTBTT0dOZ3hCNndBSm0wSG4wdnN1clRKTVlZX0poNnNpMkhoS2ZLcnY1WG1JSDNfd04xeTZCRi1VSENKTEIzTjFxMHBMMmNxVU9MWTFEdGEzM0t0dmdvU3JFOG5TcVMzMDNVVi1LWXplcw?oc=5",
-     "date": "2026-12-15T16:39:00.000Z",
+     "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxPbnZDRVZ6RzAwNHRIaGh3M2lIcUt2dDJ6X1VMWlE0RnUzdXE5MEJPLXBsZFEzSWk0YzVaYVZaMXQ5RGpxQWFkeG1CMHNnQ1hYMjhIREl0X3VkX2gwNWp3T0hrLXRBRFRIWGNwMHdFTUR6d2tXWmcybGxueVdvei15eTVfajN6eFFpdVpRSFJTVDlqSndLUHQ1dUFvcVhhWTVCLTBEanJqQ2MyQzR6aDFwUndVZDNJR3JncE8xRllpZDF2S3RaNkJZQnotcmhhUQ?oc=5",
+     "date": "2026-12-14T20:32:00.000Z",
      "image": null,
      "readable": false,
      "trusted": true,
@@ -471,17 +500,17 @@
     },
     {
      "rank": 10,
-     "title": "Bitcoin slides to $44,000 amid equities selloff and year-end tax-loss harvesting",
+     "title": "US-India Trade Pact Signed as Inflation Keeps RBI Under Pressure",
      "summary": null,
      "points": [],
      "why": null,
-     "source": "The Block",
-     "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxOSzhMZXk4S3JmQklHM1puaUwtS0NHMmxCXzN0b2dHaGpTbXNqRm8tRnVtZFVqUGQ2YjJIN0FxZGNmc09WQzdiYjNGcEtGTWVuYTFfcG1PbFFBZUt1Y3ZuMEU2NFRHaEdFTlJkVGd2cnBXbDBINDdDVHd3VEhpUjZsN2RycVJaUXFmekNxcURSQV9HUQ?oc=5",
-     "date": "2026-12-15T08:38:00.000Z",
+     "source": "Bloomberg",
+     "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxQN1RjbXlXZ1ZqdHZMUFZYVlcxcjB5RmNkZ1NEdGJTd1pneFlILUdjMDlhX0lHQk5vUmFyU3RtWno3VWx1UHNHZnk4QlBZUE9QSVRlM0tHLV9OX2U3b3FsaEhhbUc4WF9WaXlIOFU4b3VYYWRfb09ETGhnMnZ4bmdtaWZEWUxSNDBpYWh4elMzSDlPaTFNTmlfV0gxUHd5ZEhIeFVkSzRqMUhReUtLRHpuRWhvQVRDUFBTNGc?oc=5",
+     "date": "2026-12-15T02:35:35.000Z",
      "image": null,
      "readable": false,
      "trusted": true,
-     "coverage": 2
+     "coverage": 1
     }
    ],
    "watches": []

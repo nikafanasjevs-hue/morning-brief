@@ -8,6 +8,7 @@ on:
 
 permissions:
   contents: write
+  models: read   # free AI summaries through GitHub Models
 
 concurrency: daily-brief
 
@@ -25,6 +26,8 @@ jobs:
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           NTFY_TOPIC: ${{ vars.NTFY_TOPIC }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          USE_GITHUB_MODELS: "1"
         run: node scripts/build-brief.mjs
       - name: Save the brief
         run: |

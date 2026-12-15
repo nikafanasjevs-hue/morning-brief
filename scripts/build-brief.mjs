@@ -169,10 +169,11 @@ const SCHEMA = {
   },
 };
 
-async function aiRank(client, section, cands, extra) {
+async function aiRank(ai, section, cands, extra) {
+  const textWords = ai.small ? 70 : 450; // the free model accepts much less text per request
   const list = cands.map((c, i) =>
     `[${i}] ${c.title}\n    source: ${c.source}${c.trusted ? "" : " (unverified)"} · ${c.date?.slice(0, 16).replace("T", " ") ?? "?"} · in ${c.coverage} outlet(s)` +
-    (c.text ? `\n    article: ${c.text}` : c.blurb || c.desc ? `\n    teaser: ${words(c.blurb || c.desc, 60)}` : "")).join("\n");
+    (c.text ? `\n    article: ${words(c.text, textWords)}` : c.blurb || c.desc ? `\n    teaser: ${words(c.blurb || c.desc, ai.small ? 40 : 60)}` : "")).join("\n");
 
   const prompt = `You edit a morning news app. The reader has 10 minutes and wants it SHORT and SIMPLE.
 Section: "${section.title}". What matters: ${section.focus}
@@ -193,6 +194,15 @@ Use ONLY facts in the list. Never invent numbers, names or events. "i" = the sto
 Stories:
 ${list}`;
 
+  const out = ai.provider === "claude" ? await askClaude(ai.client, prompt) : await askGitHubModels(prompt);
+  const used = new Set();
+  const stories = out.stories.filter((s) => cands[s.i] && !used.has(s.i) && used.add(s.i)).slice(0, TOP_N)
+    .map((s) => ({ ...story(cands[s.i]), title: s.title, summary: s.summary, points: s.points.slice(0, 3), why: s.why }));
+  return { tldr: out.tldr, stories };
+}
+
+// Paid option: Claude (set the ANTHROPIC_API_KEY secret)
+async function askClaude(client, prompt) {
   const res = await client.beta.messages.create({
     model: process.env.CLAUDE_MODEL || "claude-opus-5-5",
     max_tokens: 16000,
@@ -202,11 +212,25 @@ ${list}`;
     messages: [{ role: "user", content: prompt }],
   });
   if (res.stop_reason === "refusal") throw new Error("model declined");
-  const out = JSON.parse(res.content.filter((b) => b.type === "text").map((b) => b.text).join(""));
-  const used = new Set();
-  const stories = out.stories.filter((s) => cands[s.i] && !used.has(s.i) && used.add(s.i)).slice(0, TOP_N)
-    .map((s) => ({ ...story(cands[s.i]), title: s.title, summary: s.summary, points: s.points.slice(0, 3), why: s.why }));
-  return { tldr: out.tldr, stories };
+  return JSON.parse(res.content.filter((b) => b.type === "text").map((b) => b.text).join(""));
+}
+
+// Free option: GitHub Models, using the workflow's own GITHUB_TOKEN (needs `models: read`)
+async function askGitHubModels(prompt) {
+  const res = await fetch("https://models.github.ai/inference/chat/completions", {
+    method: "POST",
+    headers: { Authorization: `Bearer ${process.env.GITHUB_TOKEN}`, "Content-Type": "application/json", Accept: "application/json" },
+    body: JSON.stringify({
+      model: process.env.GITHUB_MODEL || "openai/gpt-4.1-mini",
+      messages: [{ role: "user", content: prompt }],
+      response_format: { type: "json_schema", json_schema: { name: "brief", strict: true, schema: SCHEMA } },
+      max_tokens: 3000,
+    }),
+    signal: AbortSignal.timeout(90000),
+  });
+  if (!res.ok) throw new Error(`GitHub Models HTTP ${res.status}: ${(await res.text()).slice(0, 200)}`);
+  const j = await res.json();
+  return JSON.parse(j.choices[0].message.content);
 }
 
 function story(c) {
@@ -228,27 +252,31 @@ async function main() {
   for (const s of SECTIONS) raw[s.id] = await collect(s);
   const market = await prices();
 
-  let client = null;
+  let ai = null;
   if (process.env.ANTHROPIC_API_KEY) {
     const { default: Anthropic } = await import("@anthropic-ai/sdk");
-    client = new Anthropic();
-  } else console.log("No ANTHROPIC_API_KEY: ranking by rules, no AI summaries.");
+    ai = { provider: "claude", client: new Anthropic(), small: false };
+    console.log("AI: Claude");
+  } else if (process.env.GITHUB_TOKEN && process.env.USE_GITHUB_MODELS) {
+    ai = { provider: "github", small: true };
+    console.log("AI: GitHub Models (free)");
+  } else console.log("No AI: ranking by rules, no summaries.");
 
   const sections = [];
   for (const s of SECTIONS.filter((x) => !x.parent)) {
     let items = raw[s.id].map((it) => ({ ...it, score: score(it, s) })).sort((a, b) => b.score - a.score);
-    if (!client && s.relevant) items = items.filter((it) => s.relevant.test(`${it.title} ${it.desc}`));
+    if (!ai && s.relevant) items = items.filter((it) => s.relevant.test(`${it.title} ${it.desc}`));
 
-    const cands = items.slice(0, client ? 35 : TOP_N);
-    await pool(cands.filter((c) => c.direct).slice(0, client ? 15 : TOP_N), 4, enrich);
+    const cands = items.slice(0, !ai ? TOP_N : ai.small ? 22 : 35);
+    await pool(cands.filter((c) => c.direct).slice(0, ai ? 15 : TOP_N), 4, enrich);
 
     let extra = "";
     if (s.id === "eth" && market.eth) extra = `Market: ETH $${market.eth.usd?.toFixed(0)}, ${market.eth.change24h?.toFixed(1)}% in 24h${market.eth.change7d != null ? `, ${market.eth.change7d.toFixed(1)}% in 7 days` : ""}. The tldr must say why ETH moved, from the stories; if they don't explain it, say there's no clear single reason.`;
     if (s.id === "oil" && market.brent) extra = `Market: Brent $${market.brent.usd?.toFixed(2)} (${market.brent.change24h?.toFixed(1)}% vs previous close)${market.wti ? `, WTI $${market.wti.usd?.toFixed(2)}` : ""}.`;
 
     let result = null;
-    if (client) {
-      try { result = await aiRank(client, s, cands, extra); }
+    if (ai) {
+      try { result = await aiRank(ai, s, cands, extra); }
       catch (e) { console.warn(`  ! AI for ${s.id} failed, using rules: ${e.message}`); }
     }
     const stories = (result?.stories ?? cands.slice(0, TOP_N).map(story)).map((st, i) => ({ rank: i + 1, ...st }));
@@ -263,7 +291,7 @@ async function main() {
   }
 
   const date = new Date().toISOString().slice(0, 10);
-  const brief = { generatedAt: new Date().toISOString(), date, aiSummaries: !!client, ntfyTopic: process.env.NTFY_TOPIC || null, market, sections };
+  const brief = { generatedAt: new Date().toISOString(), date, aiSummaries: sections.some((x) => x.tldr || x.stories.some((st) => st.why)), aiProvider: ai?.provider ?? null, ntfyTopic: process.env.NTFY_TOPIC || null, market, sections };
   await fs.mkdir(path.join(DATA, "archive"), { recursive: true });
   await fs.writeFile(path.join(DATA, "news.json"), JSON.stringify(brief, null, 1));
   await fs.writeFile(path.join(DATA, "archive", `${date}.json`), JSON.stringify(brief));
