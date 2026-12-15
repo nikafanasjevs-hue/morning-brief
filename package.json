@@ -1,0 +1,16 @@
+{
+  "name": "morning-brief",
+  "version": "1.0.0",
+  "description": "Daily brief: oil & commodity trading, Latvia construction & corruption, Ethereum",
+  "scripts": {
+    "build": "node scripts/build-brief.mjs"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.21.0",
+    "fast-xml-parser": "^5.12.1"
+  },
+  "type": "module"
+}

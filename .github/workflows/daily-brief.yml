@@ -1,0 +1,47 @@
+name: Daily brief
+
+on:
+  schedule:
+    # 04:17 UTC = 06:17 Riga time in winter, 07:17 in summer
+    - cron: "17 4 * * *"
+  workflow_dispatch: {}   # lets you run it by hand from the Actions tab
+
+permissions:
+  contents: write
+
+concurrency: daily-brief
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Fetch news and write the brief
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          NTFY_TOPIC: ${{ vars.NTFY_TOPIC }}
+        run: node scripts/build-brief.mjs
+      - name: Save the brief
+        run: |
+          git config user.name "morning-brief-bot"
+          git config user.email "morning-brief-bot@users.noreply.github.com"
+          git add data
+          git commit -m "Brief for $(date -u +%F)" || echo "No changes"
+          git push
+      - name: Send phone notification
+        if: ${{ vars.NTFY_TOPIC != '' }}
+        env:
+          NTFY_TOPIC: ${{ vars.NTFY_TOPIC }}
+          APP_URL: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/
+        run: |
+          curl -sS --fail \
+            -H "Title: ☀️ Your Morning Brief is ready" \
+            -H "Click: $APP_URL" \
+            -H "Tags: newspaper" \
+            --data-binary @data/notification.txt \
+            "https://ntfy.sh/$NTFY_TOPIC"

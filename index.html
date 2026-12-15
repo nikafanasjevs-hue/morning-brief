@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Morning Brief</title>
+  <meta name="description" content="Daily 10-minute brief: oil & commodity trading, Latvian construction & corruption, Ethereum.">
+  <meta name="theme-color" content="#0f1722">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/icon-180.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="top">
+    <div class="top-row">
+      <div>
+        <h1>Morning Brief</h1>
+        <p class="meta" id="meta">Loading…</p>
+      </div>
+      <div class="top-actions">
+        <select id="day" aria-label="Choose day"></select>
+        <button class="icon-btn" id="settings-btn" aria-label="Notifications and install">🔔</button>
+      </div>
+    </div>
+    <div class="ticker" id="ticker"></div>
+  </header>
+
+  <main id="main" tabindex="-1"></main>
+
+  <nav class="tabs" id="tabs" aria-label="Sections"></nav>
+
+  <dialog id="settings">
+    <form method="dialog">
+      <h2>Get it on your phone</h2>
+      <h3>1. Install the app</h3>
+      <p><b>iPhone:</b> open this page in Safari → Share → <i>Add to Home Screen</i>.<br>
+         <b>Android:</b> open in Chrome → ⋮ menu → <i>Install app</i>.</p>
+      <button type="button" class="btn" id="install-btn" hidden>Install now</button>
+      <h3>2. Daily notification</h3>
+      <p>The brief is sent as a push notification every morning through <b>ntfy</b>, a free notification app.</p>
+      <ol>
+        <li>Install <b>ntfy</b> from the <a href="https://apps.apple.com/app/ntfy/id1625396347" target="_blank" rel="noopener">App Store</a> or <a href="https://play.google.com/store/apps/details?id=io.heckel.ntfy" target="_blank" rel="noopener">Google Play</a>.</li>
+        <li>Tap <b>+</b> and subscribe to the topic: <code id="topic">…</code> <button type="button" class="link-btn" id="copy-topic">copy</button></li>
+      </ol>
+      <p class="small">Tapping the notification opens this app. Friends can do the same: just share this page's link.</p>
+      <button type="button" class="btn ghost" id="share-btn">Share with a friend</button>
+      <button class="btn">Close</button>
+    </form>
+  </dialog>
+
+  <script src="app.js" type="module"></script>
+</body>
+</html>
